@@ -1,0 +1,29 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Node modules (just in case anyone runs npm init)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build output / Deploy directories
+Deploy/
+deploy/
+build/
+dist/
+
+# Scratch and test files
+scan.ps1
+copy_deploy.ps1
+*.tmp
+*.log
