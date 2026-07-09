@@ -969,6 +969,30 @@ async function initApp() {
         state = 'idle'; inspectionPenalty = 0;
     });
 
+    // ─── Global Keyboard Shortcuts ────────────────────────────────────────────
+    // Alt+N  → New scramble
+    // Alt+Z  → Delete last solve
+    // Alt+D  → Toggle DNF on last solve
+    // (Space is handled separately above in the timer keydown/keyup listeners)
+    document.addEventListener('keydown', async (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        // Ignore if any modal is open
+        const anyModalOpen = ['analytics-modal','settings-modal','about-modal','scramble-modal','edit-modal']
+            .some(id => !document.getElementById(id)?.classList.contains('hidden'));
+        if (anyModalOpen) return;
+
+        if (e.altKey && e.key === 'n') {
+            e.preventDefault();
+            newScramble();
+        } else if (e.altKey && e.key === 'z') {
+            e.preventDefault();
+            document.getElementById('delete-solve')?.click();
+        } else if (e.altKey && e.key === 'd') {
+            e.preventDefault();
+            document.getElementById('penalty-dnf')?.click();
+        }
+    });
+
     // ─── Cross-module scramble modal ──────────────────────────────────────────
     function showScrambleModalWithText(text) {
         const el = document.getElementById('modal-scramble-text');

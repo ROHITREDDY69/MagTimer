@@ -40,7 +40,7 @@ You can deploy this project instantly to any static hosting service:
 ### Manual Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/JrTimer.git
+   git clone https://github.com/Victus0660/JrTimer.git
    ```
 2. Serve the directory locally using any static server:
    ```bash
