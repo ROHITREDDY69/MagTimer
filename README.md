@@ -1,14 +1,11 @@
-# ⏱️ JrTimer
+# ⏱️ JrTimer 
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
-[![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-jrtimer.jrcompany.uk-137fec?style=flat-square)](https://jrtimer.jrcompany.uk/)
 
 A professional, lightning-fast Rubik's Cube and speedcubing timer built for the modern web. Practice your solves with official WCA scrambles, track your session statistics, and visualize cube states in real-time 3D.
 
-## 🌐 [https://jrtimer.jrcompany.uk/](https://jrtimer.jrcompany.uk/)
-
-> Free · No account required · Works offline · Supports all WCA events
+> **Live Demo:** [https://jrtimer.jrcompany.uk/](https://jrtimer.jrcompany.uk/)
 
 ---
 
@@ -40,7 +37,7 @@ You can deploy this project instantly to any static hosting service:
 ### Manual Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Victus0660/JrTimer.git
+   git clone https://github.com/yourusername/JrTimer.git
    ```
 2. Serve the directory locally using any static server:
    ```bash
@@ -63,7 +60,7 @@ You can deploy this project instantly to any static hosting service:
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome! 
-Feel free to check out the [issues page](../../issues).
+Feel free to check out the [issues page](issues).
 
 If you want to contribute, please read our [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 

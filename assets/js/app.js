@@ -95,55 +95,23 @@ async function initApp() {
     window.getI18n = getI18n;
 
     function updateUILanguage() {
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            // Skip scramble-display: it shows the live scramble text, not a static translation.
-            // Updating it here would wipe the scramble every time the language changes.
-            if (el.id === 'scramble-display') return;
-            const key = el.getAttribute('data-i18n');
-            const t   = getI18n(key);
-            if (!t) return;
-            // set text content or placeholder depending on element type
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-            el.placeholder = t;
-        } else {
-            el.textContent = t;
+        if (window.applyLanguage) {
+            window.applyLanguage(settings.language || 'en');
         }
-        });
-        document.querySelectorAll('[data-i18n-title]').forEach(el => {
-            const t = getI18n(el.getAttribute('data-i18n-title'));
-            if (t) el.title = t;
-        });
     }
 
     function setLanguage(lang) {
         settings.language = lang;
-        localStorage.setItem('jrtimer_settings', JSON.stringify(settings));
-        ['lang-select', 'mobile-lang-select', 'settings-lang-select'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.value = lang;
-        });
-        updateUILanguage();
-        renderSolvesList();
-        // Always regenerate scramble after language switch.
-        // The scramble itself doesn't change language, but this ensures
-        // it's shown if it was previously wiped or not yet loaded.
-        newScramble();
+        if (window.setLanguage) {
+            window.setLanguage(lang);
+        } else {
+            localStorage.setItem('jrtimer_settings', JSON.stringify(settings));
+            if (window.applyLanguage) window.applyLanguage(lang);
+        }
+        if (typeof renderSolvesList === 'function') renderSolvesList();
+        if (typeof newScramble === 'function') newScramble();
     }
 
-    const VALID_LANGS = Object.keys(window.translations || { en:1,zh:1,ja:1,ko:1,es:1,de:1,fr:1 });
-    ['lang-select', 'mobile-lang-select', 'settings-lang-select'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('change', e => {
-            const lang = e.target.value;
-            if (VALID_LANGS.includes(lang)) setLanguage(lang);
-        });
-    });
-    // Sync selects to current language on load
-    ['lang-select', 'mobile-lang-select', 'settings-lang-select'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = settings.language || 'en';
-    });
     updateUILanguage();
 
     window.addEventListener('settingsUpdated', () => {
@@ -151,6 +119,8 @@ async function initApp() {
         if (timer) timer.hideRunning = !!settings.hideRunning;
         updateManualInputState();
         applyScrambleSize();
+        if (window.applyLanguage) window.applyLanguage(settings.language || 'en');
+        if (typeof renderSolvesList === 'function') renderSolvesList();
     });
 
     function applyTheme(theme) {
@@ -175,12 +145,37 @@ async function initApp() {
     const timer = new window.JrTimer(timerDisplay, decimalDisplay);
     if (settings.hideRunning) timer.hideRunning = true;
 
-    // ─── Puzzle Visualizer ────────────────────────────────────────────────────
-    let currentEvent = '333';
+    // ─── Puzzle Visualizer & Event Setup ─────────────────────────────────────
+    const EVENT_PAGE_MAP = {
+        '333': 'index.html',
+        '222': '2x2.html',
+        '444': '4x4.html',
+        '555': '5x5.html',
+        '666': '6x6.html',
+        '777': '7x7.html',
+        'pyram': 'pyraminx.html',
+        'minx': 'megaminx.html',
+        'skewb': 'skewb.html',
+        'sq1': 'square1.html',
+        'clock': 'clock.html',
+        '333oh': '333oh.html',
+        '333bf': '333bld.html',
+        '444bf': '444bld.html',
+        '555bf': '555bld.html',
+        '333fm': '333fmc.html'
+    };
+
+    let currentEvent = (eventSelect && eventSelect.value) ? eventSelect.value : (new URLSearchParams(window.location.search).get('event') || '333');
     let stackmatDecoder = null;
     let lastStackmatStatus = null;
     const puzzleViz  = window.PuzzleVisualizer ? new window.PuzzleVisualizer('cube-visualization') : null;
-    let   puzzleState = window.CubeState ? new window.CubeState() : null;
+    let   puzzleState = null;
+    if      (currentEvent === '222' && window.Cube2State)   puzzleState = new window.Cube2State();
+    else if (['333','333oh','333bf','333fm','333mbf'].includes(currentEvent) && window.CubeState) puzzleState = new window.CubeState();
+    else if (['444','444bf'].includes(currentEvent) && window.CubeNxNState) puzzleState = new window.CubeNxNState(4);
+    else if (['555','555bf'].includes(currentEvent) && window.CubeNxNState) puzzleState = new window.CubeNxNState(5);
+    else if (currentEvent === '666' && window.CubeNxNState) puzzleState = new window.CubeNxNState(6);
+    else if (currentEvent === '777' && window.CubeNxNState) puzzleState = new window.CubeNxNState(7);
     const cubeContainer = document.getElementById('cube-visualization');
 
     // ─── Scramble size ────────────────────────────────────────────────────────
@@ -281,6 +276,41 @@ async function initApp() {
         if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         scheduleBeepAt(ctx.currentTime + 0.02, freq, duration, volume);
     }
+
+    // Play a celebratory PB fanfare arpeggio (C5 -> E5 -> G5 -> C6).
+    function playPBFanfareSound() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const now = ctx.currentTime + 0.05;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+            scheduleBeepAt(now + (idx * 0.09), freq, 0.18, 0.5);
+        });
+    }
+
+    // Toast notification manager
+    function showToast(message, isPB = false) {
+        let toast = document.getElementById('jrtimer-toast-el');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'jrtimer-toast-el';
+            toast.className = 'jrtimer-toast';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = isPB
+            ? `<span class="material-symbols-outlined text-amber-400">emoji_events</span> <span>${escapeHtml(message)}</span>`
+            : `<span class="material-symbols-outlined text-primary">info</span> <span>${escapeHtml(message)}</span>`;
+        
+        if (isPB) toast.classList.add('pb-toast');
+        else toast.classList.remove('pb-toast');
+
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3200);
+    }
+    window.showJrToast = showToast;
 
     // Cancel pre-scheduled inspection beeps (user started timer early).
     function cancelScheduledBeeps() {
@@ -424,9 +454,17 @@ async function initApp() {
         if (timerContainer) timerContainer.classList.remove('timer-inspection');
     }
 
-    // ─── Event Selection ──────────────────────────────────────────────────────
+    // ─── Event Selection (Smooth PushState without page reload) ──────────────
     function handleEventChange(e) {
         currentEvent = e.target.value;
+        const targetPage = EVENT_PAGE_MAP[currentEvent];
+        if (targetPage) {
+            try {
+                history.pushState({ event: currentEvent }, '', targetPage);
+            } catch (err) {
+                // Ignore local file:// protocol pushState restriction
+            }
+        }
         if (window.Scramble) window.Scramble.setEvent(currentEvent);
         if      (currentEvent === '222' && window.Cube2State)   puzzleState = new window.Cube2State();
         else if (['333','333oh','333bf','333fm','333mbf'].includes(currentEvent) && window.CubeState) puzzleState = new window.CubeState();
@@ -441,6 +479,27 @@ async function initApp() {
     }
     if (eventSelect)       eventSelect.addEventListener('change', handleEventChange);
     if (mobileEventSelect) mobileEventSelect.addEventListener('change', handleEventChange);
+
+    window.addEventListener('popstate', () => {
+        const path = window.location.pathname.split('/').pop() || 'index.html';
+        for (const [evt, page] of Object.entries(EVENT_PAGE_MAP)) {
+            if (page === path || (path === '' && page === 'index.html')) {
+                currentEvent = evt;
+                if (eventSelect)       eventSelect.value = evt;
+                if (mobileEventSelect) mobileEventSelect.value = evt;
+                if (window.Scramble) window.Scramble.setEvent(currentEvent);
+                if      (currentEvent === '222' && window.Cube2State)   puzzleState = new window.Cube2State();
+                else if (['333','333oh','333bf','333fm','333mbf'].includes(currentEvent) && window.CubeState) puzzleState = new window.CubeState();
+                else if (['444','444bf'].includes(currentEvent) && window.CubeNxNState) puzzleState = new window.CubeNxNState(4);
+                else if (['555','555bf'].includes(currentEvent) && window.CubeNxNState) puzzleState = new window.CubeNxNState(5);
+                else if (currentEvent === '666' && window.CubeNxNState) puzzleState = new window.CubeNxNState(6);
+                else if (currentEvent === '777' && window.CubeNxNState) puzzleState = new window.CubeNxNState(7);
+                else puzzleState = null;
+                newScramble();
+                break;
+            }
+        }
+    });
 
     // ─── Manual Input Mode ────────────────────────────────────────────────────
     updateManualInputState();
@@ -495,27 +554,95 @@ async function initApp() {
         await persistSolve(solve);
     }
 
+    let yellowHoldTimeout = null;
+
     document.addEventListener('keydown', e => {
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        
+        // ── Keyboard Shortcuts ──
+        if (e.key === 'Escape') {
+            if (state === 'running') {
+                timer.stop();
+                if (timerContainer) timerContainer.classList.remove('timer-running', 'timer-running-glow');
+                state = 'idle';
+                hideRunOverlay();
+                showToast(getI18n('timer_cancelled') || 'Timer cancelled');
+                return;
+            }
+            if (isInspection) {
+                stopInspection();
+                state = 'idle';
+                if (timerContainer) timerContainer.classList.remove('timer-inspection');
+                timer.reset();
+                showToast(getI18n('inspection_cancelled') || 'Inspection cancelled');
+                return;
+            }
+        }
+
+        if (e.altKey && (e.key === '2' || e.code === 'Digit2')) {
+            e.preventDefault();
+            document.getElementById('penalty-plus2')?.click();
+            return;
+        }
+
+        if (e.altKey && (e.key === 'd' || e.key === 'D' || e.code === 'KeyD')) {
+            e.preventDefault();
+            document.getElementById('penalty-dnf')?.click();
+            return;
+        }
+
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+            if (state === 'idle' || state === 'stopped') {
+                e.preventDefault();
+                document.getElementById('delete-solve')?.click();
+                return;
+            }
+        }
+
+        if (e.altKey && (e.key === 'n' || e.key === 'N' || e.code === 'KeyN')) {
+            e.preventDefault();
+            newScramble();
+            return;
+        }
+
         if (settings.manualInput) return;
         if (settings.stackmatEnabled && stackmatDecoder && stackmatDecoder.active && stackmatDecoder.hasSignal) return;
+
         if (e.code === 'Space') {
             e.preventDefault();
             ensureAudioResumed();
             if (state === 'running') {
                 timer.stop();
-                if (timerContainer) timerContainer.classList.remove('timer-running');
+                if (timerContainer) timerContainer.classList.remove('timer-running', 'timer-running-glow');
                 state = 'stopped';
                 hideRunOverlay();
             } else if ((state === 'idle' || state === 'inspection') && !spacePressed) {
                 spacePressed = true;
-                if (timerContainer) timerContainer.classList.add('timer-holding');
+                const delay = settings.holdDelay || 300;
+                if (timerContainer) {
+                    timerContainer.classList.remove('timer-holding', 'timer-holding-yellow', 'timer-ready-green');
+                    timerContainer.classList.add('timer-holding-red');
+                }
+                
+                yellowHoldTimeout = setTimeout(() => {
+                    if (spacePressed && state !== 'running') {
+                        if (timerContainer) {
+                            timerContainer.classList.remove('timer-holding-red');
+                            timerContainer.classList.add('timer-holding-yellow');
+                        }
+                    }
+                }, Math.max(50, Math.floor(delay / 2)));
+
                 holdTimeout = setTimeout(() => {
                     if (spacePressed && state !== 'running') {
-                        if (timerContainer) { timerContainer.classList.remove('timer-holding'); timerContainer.classList.add('timer-ready'); }
+                        if (timerContainer) {
+                            timerContainer.classList.remove('timer-holding-red', 'timer-holding-yellow');
+                            timerContainer.classList.add('timer-ready-green');
+                        }
                         state = 'ready';
+                        playBeep(1200, 0.08, 0.4); // Short ready chime
                     }
-                }, settings.holdDelay || 300);
+                }, delay);
             }
         }
     });
@@ -524,25 +651,44 @@ async function initApp() {
         if (settings.manualInput) return;
         if (e.code !== 'Space') return;
         if (settings.stackmatEnabled && stackmatDecoder && stackmatDecoder.active && stackmatDecoder.hasSignal) return;
-        spacePressed = false; clearTimeout(holdTimeout);
+        
+        spacePressed = false;
+        clearTimeout(holdTimeout);
+        clearTimeout(yellowHoldTimeout);
+
         if (state === 'ready') {
+            if (timerContainer) {
+                timerContainer.classList.remove('timer-holding-red', 'timer-holding-yellow', 'timer-ready-green');
+            }
             if (settings.inspection && !isInspection) {
-                if (timerContainer) timerContainer.classList.remove('timer-ready');
-                startInspection(); document.getElementById('timer-hint')?.classList.add('opacity-0');
+                startInspection();
+                document.getElementById('timer-hint')?.classList.add('opacity-0');
             } else {
-                if (timerContainer) { timerContainer.classList.remove('timer-ready', 'timer-inspection'); timerContainer.classList.add('timer-running'); }
-                stopInspection(); timer.start(); state = 'running';
+                if (timerContainer) {
+                    timerContainer.classList.remove('timer-inspection');
+                    timerContainer.classList.add('timer-running', 'timer-running-glow');
+                }
+                stopInspection();
+                timer.start();
+                state = 'running';
                 showRunOverlay();
                 document.getElementById('timer-hint')?.classList.add('opacity-0');
+                playBeep(800, 0.06, 0.3); // Start beep
             }
         } else if (state === 'stopped') {
-            state = 'idle'; newScramble(); inspectionPenalty = 0;
+            state = 'idle';
+            newScramble();
+            inspectionPenalty = 0;
             document.getElementById('timer-hint')?.classList.remove('opacity-0');
         } else {
-            if (timerContainer) timerContainer.classList.remove('timer-holding');
+            if (timerContainer) {
+                timerContainer.classList.remove('timer-holding-red', 'timer-holding-yellow', 'timer-ready-green');
+            }
             if (isInspection) state = 'inspection';
-            else if (settings.inspection) { startInspection(); document.getElementById('timer-hint')?.classList.add('opacity-0'); }
-            else state = 'idle';
+            else if (settings.inspection) {
+                startInspection();
+                document.getElementById('timer-hint')?.classList.add('opacity-0');
+            } else state = 'idle';
         }
     });
 
@@ -687,6 +833,10 @@ async function initApp() {
 
     // ─── Persist solve to IndexedDB and refresh UI ────────────────────────────
     async function persistSolve(solve) {
+        // Calculate previous best before adding new solve
+        const validPrevious = solves.filter(s => s.penalty !== 'DNF' && (s.event === solve.event || !s.event));
+        const prevBest = validPrevious.length > 0 ? safeMin(validPrevious.map(s => s.penalty === '+2' ? s.time + 2 : s.time)) : Infinity;
+
         try {
             if (window.JrDB) {
                 await window.JrDB.addSolve(solve);
@@ -709,6 +859,15 @@ async function initApp() {
             }
         }
         window.jrtimer_solves_live = solves;
+
+        // PB Check
+        const effectiveTime = solve.penalty === 'DNF' ? Infinity : (solve.penalty === '+2' ? solve.time + 2 : solve.time);
+        if (effectiveTime < prevBest && effectiveTime !== Infinity) {
+            playPBFanfareSound();
+            const formattedPB = window.JrTimer ? window.JrTimer.formatTime(effectiveTime) : effectiveTime.toFixed(2);
+            showToast((getI18n('new_pb') || '🎉 NEW PERSONAL BEST!') + ` ${formattedPB}`, true);
+        }
+
         try { await updateUI(); } catch (uiErr) { console.error('[JrTimer] updateUI error:', uiErr); }
         window.dispatchEvent(new Event('solvesUpdated'));
         newScramble();
@@ -762,7 +921,11 @@ async function initApp() {
         const slice    = solvesArr.slice(0, n);
         const dnfCount = slice.filter(s => s.penalty === 'DNF').length;
         if (dnfCount > 1) return 'DNF';
-        const nums = slice.map(s => s.penalty === 'DNF' ? Infinity : s.time).sort((a, b) => a - b);
+        const nums = slice.map(s => {
+            if (s.penalty === 'DNF') return Infinity;
+            const t = parseFloat(s.time);
+            return s.penalty === '+2' ? t + 2 : t;
+        }).sort((a, b) => a - b);
         const trimmed = nums.slice(1, n - 1);
         const sum = trimmed.reduce((a, b) => a + b, 0);
         return (sum / trimmed.length).toFixed(2);
@@ -775,7 +938,11 @@ async function initApp() {
             const w        = solvesArr.slice(i, i + n);
             const dnfCount = w.filter(s => s.penalty === 'DNF').length;
             if (dnfCount > 1) continue;
-            const nums    = w.map(s => s.penalty === 'DNF' ? Infinity : s.time).sort((a, b) => a - b);
+            const nums    = w.map(s => {
+                if (s.penalty === 'DNF') return Infinity;
+                const t = parseFloat(s.time);
+                return s.penalty === '+2' ? t + 2 : t;
+            }).sort((a, b) => a - b);
             const trimmed = nums.slice(1, n - 1);
             const avg     = trimmed.reduce((a, b) => a + b, 0) / trimmed.length;
             if (avg < best) best = avg;
@@ -967,30 +1134,6 @@ async function initApp() {
         window.dispatchEvent(new Event('solvesUpdated'));
         // After deleting, go to idle so user can start fresh
         state = 'idle'; inspectionPenalty = 0;
-    });
-
-    // ─── Global Keyboard Shortcuts ────────────────────────────────────────────
-    // Alt+N  → New scramble
-    // Alt+Z  → Delete last solve
-    // Alt+D  → Toggle DNF on last solve
-    // (Space is handled separately above in the timer keydown/keyup listeners)
-    document.addEventListener('keydown', async (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        // Ignore if any modal is open
-        const anyModalOpen = ['analytics-modal','settings-modal','about-modal','scramble-modal','edit-modal']
-            .some(id => !document.getElementById(id)?.classList.contains('hidden'));
-        if (anyModalOpen) return;
-
-        if (e.altKey && e.key === 'n') {
-            e.preventDefault();
-            newScramble();
-        } else if (e.altKey && e.key === 'z') {
-            e.preventDefault();
-            document.getElementById('delete-solve')?.click();
-        } else if (e.altKey && e.key === 'd') {
-            e.preventDefault();
-            document.getElementById('penalty-dnf')?.click();
-        }
     });
 
     // ─── Cross-module scramble modal ──────────────────────────────────────────
@@ -1219,6 +1362,80 @@ async function initApp() {
         initStackmat();
         updateStackmatUI();
     }
+
+    // ─── Export & Import Solve Data ───
+    window.exportSolvesJSON = async () => {
+        try {
+            const allSolves = window.JrDB ? await window.JrDB.getAllSolves() : solves;
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(allSolves, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `jrtimer_solves_${new Date().toISOString().slice(0, 10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast(getI18n('export_success') || 'Solves exported to JSON successfully!');
+        } catch (e) {
+            console.error('Export failed', e);
+            showToast('Export failed: ' + e.message);
+        }
+    };
+
+    window.exportSolvesCSV = async () => {
+        try {
+            const allSolves = window.JrDB ? await window.JrDB.getAllSolves() : solves;
+            let csv = "ID,Event,Time,Penalty,Scramble,Date\n";
+            allSolves.forEach((s, idx) => {
+                const id = s.id != null ? s.id : idx + 1;
+                const event = s.event || '333';
+                const time = s.time || 0;
+                const penalty = s.penalty || '0';
+                const scramble = `"${(s.scramble || '').replace(/"/g, '""')}"`;
+                const date = s.date || '';
+                csv += `${id},${event},${time},${penalty},${scramble},${date}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `jrtimer_solves_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast(getI18n('export_csv_success') || 'Solves exported to CSV successfully!');
+        } catch (e) {
+            console.error('CSV Export failed', e);
+            showToast('CSV Export failed: ' + e.message);
+        }
+    };
+
+    window.importSolvesJSON = async (jsonText) => {
+        try {
+            const parsed = JSON.parse(jsonText);
+            if (!Array.isArray(parsed)) throw new Error('Invalid format: expected array of solves');
+            let addedCount = 0;
+            for (const item of parsed) {
+                if (item && (typeof item.time === 'number' || typeof item.time === 'string')) {
+                    const solve = {
+                        time: parseFloat(item.time),
+                        scramble: item.scramble || '',
+                        date: item.date || new Date().toISOString(),
+                        penalty: item.penalty || 0,
+                        event: item.event || '333'
+                    };
+                    if (window.JrDB) await window.JrDB.addSolve(solve);
+                    addedCount++;
+                }
+            }
+            solves = window.JrDB ? await window.JrDB.getRecentSolves(200) : [];
+            window.jrtimer_solves_live = solves;
+            await updateUI();
+            showToast(`Successfully imported ${addedCount} solves!`);
+        } catch (e) {
+            console.error('Import failed', e);
+            showToast('Import failed: ' + e.message);
+        }
+    };
 
     // ─── Init ─────────────────────────────────────────────────────────────────
     await updateUI();

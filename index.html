@@ -75,10 +75,6 @@
     <meta property="og:description" content="A professional Rubik&#39;s Cube &amp; speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.">
     <meta property="og:url" content="https://jrtimer.jrcompany.uk/">
     <meta property="og:site_name" content="JrTimer">
-    <meta property="og:image" content="https://jrtimer.jrcompany.uk/assets/images/icon-512.png">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    <meta property="og:image:type" content="image/png">
     <meta property="og:image:alt" content="JrTimer speedcubing timer with 3D cube visualization and session analytics">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="zh_TW">
@@ -88,7 +84,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="JrTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer">
     <meta name="twitter:description" content="A professional Rubik&#39;s Cube &amp; speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.">
-    <meta name="twitter:image" content="https://jrtimer.jrcompany.uk/assets/images/icon-512.png">
     <meta name="twitter:image:alt" content="JrTimer speedcubing timer with 3D cube visualization">
 
     <!-- Geo Tags -->
@@ -117,7 +112,7 @@
       "browserRequirements": "Requires JavaScript. Requires a modern browser with ES6 support.",
       "softwareVersion": "2.1.0",
       "datePublished": "2025-01-01",
-      "dateModified": "2026-07-09",
+      "dateModified": "2026-07-04",
       "inLanguage": ["en", "zh-Hant", "ja", "ko", "es", "de", "fr"],
       "isAccessibleForFree": true,
       "offers": {
@@ -183,42 +178,6 @@
     </style>
 </head>
 <body class="text-slate-900 dark:text-white font-display overflow-hidden h-screen flex flex-col">
-<!-- SEO: Semantic content block for search engine crawlers (visually hidden) -->
-<noscript>
-  <div style="font-family:sans-serif;max-width:800px;margin:0 auto;padding:20px;">
-    <h1>JrTimer — Professional Rubik's Cube &amp; Speedcubing Timer</h1>
-    <p>JrTimer is a free, professional-grade speedcubing timer built for Rubik's Cube solvers of all levels. It runs entirely in your browser with no installation required.</p>
-    <h2>Key Features</h2>
-    <ul>
-      <li><strong>WCA-Compliant Scrambles</strong> — Official random-state scrambles for all WCA events: 3x3x3, 2x2x2, 4x4x4, 5x5x5, 6x6x6, 7x7x7, Pyraminx, Megaminx, Skewb, Square-1, and Clock.</li>
-      <li><strong>Millisecond-Precision Timer</strong> — Accurate to 10ms with space-bar, touch, and Stackmat timer support.</li>
-      <li><strong>Session Statistics</strong> — Real-time Ao5, Ao12, Ao50, Ao100 averages with personal best tracking.</li>
-      <li><strong>2D &amp; 3D Cube State Preview</strong> — Visualize the scrambled cube state after every scramble.</li>
-      <li><strong>Analytics Dashboard</strong> — Progress charts, time distribution, and trend analysis over your session history.</li>
-      <li><strong>7 Languages</strong> — Available in English, Traditional Chinese, Japanese, Korean, Spanish, German, and French.</li>
-      <li><strong>PWA / Offline Support</strong> — Installable as a Progressive Web App; works without internet after first load.</li>
-      <li><strong>Stackmat Integration</strong> — Connects to physical Stackmat Gen 3/5 timers via the microphone port.</li>
-      <li><strong>Multiple Themes</strong> — Light, dark, and specialty colour themes.</li>
-      <li><strong>Inspection Timer</strong> — WCA-standard 15-second inspection countdown with voice alerts.</li>
-    </ul>
-    <h2>Supported Events</h2>
-    <p>3x3x3 Cube, 2x2x2 Cube, 4x4x4 Cube, 5x5x5 Cube, 6x6x6 Cube, 7x7x7 Cube, Pyraminx, Megaminx, Skewb, Square-1, Clock, 3x3 Blindfolded, 4x4 Blindfolded, 5x5 Blindfolded, 3x3 One-Handed, 3x3 Fewest Moves.</p>
-    <h2>Frequently Asked Questions</h2>
-    <dl>
-      <dt>Is JrTimer free?</dt>
-      <dd>Yes, JrTimer is completely free with no account required.</dd>
-      <dt>Does JrTimer work on mobile?</dt>
-      <dd>Yes, JrTimer is fully responsive and works on iOS and Android browsers. Tap the screen to start and stop the timer.</dd>
-      <dt>Does JrTimer support WCA scrambles?</dt>
-      <dd>Yes, all scrambles are generated using WCA-compliant algorithms for accurate competition practice.</dd>
-      <dt>Can I use JrTimer offline?</dt>
-      <dd>Yes, install JrTimer as a PWA (Progressive Web App) from your browser to use it offline.</dd>
-      <dt>What is a Stackmat timer?</dt>
-      <dd>A Stackmat is the official physical timer used in WCA speedcubing competitions. JrTimer can receive timing signals from a Stackmat via your device's microphone port.</dd>
-    </dl>
-    <p>Visit <a href="https://jrtimer.jrcompany.uk/">https://jrtimer.jrcompany.uk/</a> to start timing your solves today.</p>
-  </div>
-</noscript>
 
 
 
@@ -235,18 +194,46 @@
             </div>
         </div>
     </div>
-    <nav class="p-3 space-y-1">
-        <a href="./" class="flex items-center gap-3 px-4 py-3.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-primary/15 to-primary/5 text-primary border border-primary/20">
-            <span class="material-symbols-outlined text-[22px]">dashboard</span>
-            <span data-i18n="timer_dashboard">計時器與儀表板</span>
+    <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+        <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-primary/15 to-primary/5 text-primary border border-primary/20">
+            <span class="material-symbols-outlined text-[20px]">timer</span>
+            <span data-i18n="timer_333">3x3x3 Timer</span>
         </a>
-        <a href="#" onclick="toggleMobileNav(); toggleModal('analytics-modal'); return false;" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span class="material-symbols-outlined text-[22px]">analytics</span>
-            <span data-i18n="analytics">成績分析</span>
+        <a href="2x2.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+            <span data-i18n="timer_222">2x2x2 Cube</span>
         </a>
-        <a href="#" onclick="toggleMobileNav(); toggleModal('settings-modal'); return false;" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <span class="material-symbols-outlined text-[22px]">settings</span>
-            <span data-i18n="settings">設定</span>
+        <a href="4x4.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+            <span data-i18n="timer_444">4x4x4 Cube</span>
+        </a>
+        <a href="5x5.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+            <span data-i18n="timer_555">5x5x5 Cube</span>
+        </a>
+        <a href="pyraminx.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">change_history</span>
+            <span data-i18n="timer_pyram">Pyraminx</span>
+        </a>
+        <a href="megaminx.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">pentagon</span>
+            <span data-i18n="timer_minx">Megaminx</span>
+        </a>
+        <a href="skewb.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">extension</span>
+            <span data-i18n="timer_skewb">Skewb</span>
+        </a>
+        <a href="analytics.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+            <span data-i18n="analytics">Analytics</span>
+        </a>
+        <a href="guide.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-i18n="guide">Guide</span>
+        </a>
+        <a href="about.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[20px]">info</span>
+            <span data-i18n="about_jrtimer">About JrTimer</span>
         </a>
     </nav>
     <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 space-y-3">
@@ -342,13 +329,21 @@
         </div>
         <div class="hidden lg:block h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
         <nav class="hidden lg:flex items-center gap-1">
-            <button class="flex items-center gap-2 px-4 py-2.5 text-sm font-bold rounded-xl bg-gradient-to-r from-primary/15 to-primary/5 text-primary border border-primary/20 shadow-sm">
-                <span class="material-symbols-outlined text-[18px]">dashboard</span>
-                <span data-i18n="timer">計時器</span>
-            </button>
-            <a href="#" onclick="toggleModal('analytics-modal'); return false;" class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <a href="index.html" class="flex items-center gap-2 px-3 py-2 text-sm font-bold rounded-xl text-primary bg-primary/10 border border-primary/20">
+                <span class="material-symbols-outlined text-[18px]">timer</span>
+                <span data-i18n="timer">Timer</span>
+            </a>
+            <a href="analytics.html" class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
                 <span class="material-symbols-outlined text-[18px]">analytics</span>
-                <span data-i18n="analytics">成績分析</span>
+                <span data-i18n="analytics">Analytics</span>
+            </a>
+            <a href="guide.html" class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                <span data-i18n="guide">Guide</span>
+            </a>
+            <a href="about.html" class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined text-[18px]">info</span>
+                <span data-i18n="about">About</span>
             </a>
         </nav>
     </div>
@@ -554,33 +549,6 @@
     </div>
 <!-- Full-screen overlay for tap-anywhere-to-stop while timer is running -->
 <div id="timer-running-overlay" class="fixed inset-0 z-[9999] hidden" style="touch-action:none;-webkit-tap-highlight-color:transparent;background:rgba(0,0,0,0.001);"></div>
-
-<!-- Site Footer — desktop only, full-width, perfectly centered -->
-<footer class="hidden lg:flex w-full flex-col items-center justify-center gap-2 pt-3 pb-4 px-6 flex-shrink-0">
-    <!-- Links row -->
-    <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1.5 text-xs font-semibold text-slate-400 dark:text-slate-500">
-        <button onclick="toggleModal('about-modal')" class="hover:text-primary transition-colors flex items-center gap-1">
-            <span class="material-symbols-outlined text-[15px]">info</span>
-            About JrTimer
-        </button>
-        <span class="text-slate-200 dark:text-slate-700">·</span>
-        <a href="https://github.com/Victus0660/JrTimer" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors flex items-center gap-1">
-            <span class="material-symbols-outlined text-[15px]">code</span>
-            Open Source on GitHub
-        </a>
-        <span class="text-slate-200 dark:text-slate-700">·</span>
-        <span class="flex items-center gap-1" title="All solves are saved locally in your browser — no data ever leaves your device">
-            <span class="material-symbols-outlined text-[15px]">lock</span>
-            100% Local Privacy
-        </span>
-    </div>
-    <!-- Legal row -->
-    <p class="text-[10px] text-slate-300 dark:text-slate-600 text-center">
-        &copy; 2026 JrTimer. Free &amp; Open Source Speedcubing Timer.
-        &nbsp;&nbsp;·&nbsp;&nbsp;
-        Not officially affiliated with the World Cube Association.
-    </p>
-</footer>
 </main>
 
 <!-- Mobile Stats Bar - Fixed at Bottom -->
@@ -624,74 +592,8 @@ function toggleMobileNav() {
 </script>
 
 <!-- ======================================================
-     SPA MODALS (Analytics, Settings, Scramble, Edit, About)
+     SPA MODALS (Analytics, Settings, Scramble, Edit)
      ====================================================== -->
-
-<!-- About Modal -->
-<div id="about-modal" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleModal('about-modal')"></div>
-    <div class="absolute inset-x-0 bottom-0 lg:inset-0 lg:flex lg:items-center lg:justify-center pointer-events-none">
-        <div class="bg-white dark:bg-slate-900 w-full h-[80vh] lg:h-auto lg:max-h-[85vh] lg:w-[600px] rounded-t-2xl lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col pointer-events-auto transform transition-transform duration-300 translate-y-full lg:translate-y-0 lg:scale-95 opacity-0 nav-modal-content">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex-shrink-0 bg-slate-50/50 dark:bg-slate-800/50">
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">info</span>
-                    <span>About JrTimer</span>
-                </h2>
-                <button onclick="toggleModal('about-modal')" class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-500 transition-colors">
-                    <span class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-            <div class="flex-1 overflow-y-auto p-5 sm:p-6 text-sm text-slate-600 dark:text-slate-300 space-y-6">
-                <div class="text-center pb-4 border-b border-slate-100 dark:border-slate-800">
-                    <div class="size-16 mx-auto bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg mb-3">
-                        <span class="material-symbols-outlined text-[32px]">timer</span>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">JrTimer v2.1.0</h3>
-                    <p class="mt-1">A professional, offline-capable speedcubing timer.</p>
-                </div>
-                
-                <div>
-                    <h4 class="font-bold text-slate-900 dark:text-white mb-2 uppercase tracking-wider text-xs">Features</h4>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>WCA-compliant random state scrambles for all 17 events</li>
-                        <li>Millisecond precision timing & Stackmat integration</li>
-                        <li>Real-time 2D & 3D cube state visualization</li>
-                        <li>Advanced session statistics and progress charts</li>
-                        <li>100% private - all data stays on your device</li>
-                        <li>Installable as a Progressive Web App (PWA) for offline use</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-bold text-slate-900 dark:text-white mb-2 uppercase tracking-wider text-xs">Keyboard Controls</h4>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex justify-between items-center">
-                            <span>Start/Stop Timer</span>
-                            <kbd class="bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-0.5 text-xs font-mono shadow-sm">Space</kbd>
-                        </div>
-                        <div class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex justify-between items-center">
-                            <span>New Scramble</span>
-                            <kbd class="bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-0.5 text-xs font-mono shadow-sm">Alt + N</kbd>
-                        </div>
-                        <div class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex justify-between items-center">
-                            <span>Delete Last</span>
-                            <kbd class="bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-0.5 text-xs font-mono shadow-sm">Alt + Z</kbd>
-                        </div>
-                        <div class="bg-slate-50 dark:bg-slate-800 p-2 rounded-lg flex justify-between items-center">
-                            <span>Toggle DNF</span>
-                            <kbd class="bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-0.5 text-xs font-mono shadow-sm">Alt + D</kbd>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-center text-xs text-slate-500">
-                    <p>Designed and built with ❤️ by JrTimer.</p>
-                    <p class="mt-1">Released under the AGPL-3.0 License.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
 <!-- Analytics Modal -->
 <div id="analytics-modal" class="fixed inset-0 z-50 hidden">
@@ -851,7 +753,7 @@ function toggleMobileNav() {
             <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span class="material-symbols-outlined text-slate-500">settings</span>
-                    設定
+                    <span data-i18n="settings">Settings</span>
                 </h2>
                 <button onclick="toggleModal('settings-modal')" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 transition-colors">
                     <span class="material-symbols-outlined">close</span>
@@ -1111,12 +1013,29 @@ function toggleMobileNav() {
                     <!-- Data Management -->
                     <div class="glass-morphism rounded-xl p-4 lg:p-6">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg text-red-600 dark:text-red-400">
+                            <div class="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg text-indigo-600 dark:text-indigo-400">
                                 <span class="material-symbols-outlined">database</span>
                             </div>
-                            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="data_management">資料管理</h2>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="data_management">資料管理與備份</h2>
                         </div>
                         <div class="space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="window.exportSolvesJSON && window.exportSolvesJSON()" class="flex items-center justify-center gap-2 px-4 py-3 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-xl font-medium text-sm transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">download</span>
+                                    <span>匯出 JSON 備份</span>
+                                </button>
+                                <button onclick="window.exportSolvesCSV && window.exportSolvesCSV()" class="flex items-center justify-center gap-2 px-4 py-3 bg-emerald-50 dark:bg-emerald-900/20 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 rounded-xl font-medium text-sm transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">table_chart</span>
+                                    <span>匯出 CSV 報表</span>
+                                </button>
+                            </div>
+                            <div>
+                                <label class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-medium text-sm transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined text-[18px]">upload</span>
+                                    <span>匯入 JSON 備份</span>
+                                    <input type="file" accept=".json" class="hidden" onchange="const f = this.files[0]; if(f){ const r = new FileReader(); r.onload = e => window.importSolvesJSON && window.importSolvesJSON(e.target.result); r.readAsText(f); }">
+                                </label>
+                            </div>
                             <button id="clear-data" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 rounded-xl font-medium text-sm transition-colors">
                                 <span class="material-symbols-outlined text-[20px]">delete_forever</span>
                                 <span data-i18n="clear_data">清除所有資料</span>
@@ -1273,43 +1192,56 @@ function copyScramble(e) {
 </script>
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
-<footer class="sr-only">
-    <article>
-        <h1>JrTimer — Professional Rubik's Cube &amp; Speedcubing Timer</h1>
-        <p>JrTimer is a free, professional-grade online Rubik's Cube timer designed for speedcubers of all levels. Whether you're a beginner learning CFOP or an advanced cuber practicing one-handed (OH) solves, JrTimer provides the tools you need to track, analyze, and improve your solving speed.</p>
-
-        <h2>Features</h2>
-        <ul>
-            <li>Official WCA scramble generation for 2x2, 3x3, 4x4, 5x5, 6x6, 7x7, Megaminx, Pyraminx, Skewb, Square-1, and Clock.</li>
-            <li>Millisecond-precision timer with keyboard (Space bar) and touchscreen support.</li>
-            <li>Session statistics including Ao5 (Average of 5), Ao12, Ao50, Ao100, session mean, and personal best (PB) tracking.</li>
-            <li>Interactive 2D and 3D cube state visualization showing the scrambled state.</li>
-            <li>Stackmat timer integration via microphone input for competitive practice.</li>
-            <li>WCA-compliant 15-second inspection countdown with voice alerts at 8 and 12 seconds.</li>
-            <li>Multiple visual themes: Sakura, Ocean, Sunset, Forest, Neon City, and customizable dark mode.</li>
-            <li>Multi-language support: English, 繁體中文, 日本語, 한국어, Español, Deutsch, Français.</li>
-            <li>Full offline support as a Progressive Web App (PWA) — install on any device.</li>
-            <li>Solve history stored locally with IndexedDB — your data never leaves your device.</li>
-        </ul>
-
-        <h2>How to Use JrTimer</h2>
-        <ol>
-            <li>Select your puzzle event (3x3, 2x2, 4x4, etc.) from the dropdown menu.</li>
-            <li>Read the generated scramble and apply it to your cube.</li>
-            <li>Hold the Space bar (or touch the screen on mobile) until the timer turns green.</li>
-            <li>Release to start timing. Press Space again to stop.</li>
-            <li>View your Ao5, Ao12, and session statistics in the sidebar.</li>
-        </ol>
-
-        <h2>Why Choose JrTimer?</h2>
-        <p>Unlike other online cube timers, JrTimer combines a beautiful, responsive interface with powerful analytics. The app works entirely offline, supports Stackmat hardware timers, and provides WCA-compliant scrambles for all official events. JrTimer is completely free with no ads, no account required, and all data stored privately on your device.</p>
-
-        <h2>Speedcubing Resources</h2>
-        <p>JrTimer supports practice for all WCA (World Cube Association) official events. Use the built-in statistics to track your progress toward sub-10, sub-20, or any personal goal. The Ao5 and Ao12 averages follow official WCA calculation rules, trimming the best and worst times.</p>
-    </article>
-    <nav aria-label="JrTimer Information">
-        <p>&copy; 2025–2026 JrTimer. A free, open-source speedcubing timer.</p>
-    </nav>
+<!-- SEO & Multi-Page Footer -->
+<footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="material-symbols-outlined text-primary text-2xl">timer</span>
+                <span class="text-white font-extrabold text-lg tracking-tight">JrTimer</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                Professional online Rubik's Cube &amp; speedcubing timer with official WCA scrambles, Ao5/Ao12 statistics, Stackmat integration, 3D cube visualizer, and IndexedDB local storage.
+            </p>
+            <p class="text-xs text-slate-500">&copy; 2025–2026 JrTimer. Free open-source speedcubing application.</p>
+        </div>
+        <div>
+            <h3 class="text-white font-bold text-sm mb-3">WCA Cubes</h3>
+            <ul class="space-y-1.5 text-xs text-slate-400">
+                <li><a href="index.html" class="hover:text-primary transition-colors">3x3x3 Rubik's Cube Timer</a></li>
+                <li><a href="2x2.html" class="hover:text-primary transition-colors">2x2x2 Pocket Cube Timer</a></li>
+                <li><a href="4x4.html" class="hover:text-primary transition-colors">4x4x4 Rubik's Revenge Timer</a></li>
+                <li><a href="5x5.html" class="hover:text-primary transition-colors">5x5x5 Professor's Cube Timer</a></li>
+                <li><a href="6x6.html" class="hover:text-primary transition-colors">6x6x6 Cube Timer</a></li>
+                <li><a href="7x7.html" class="hover:text-primary transition-colors">7x7x7 Cube Timer</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white font-bold text-sm mb-3">Side &amp; Special Events</h3>
+            <ul class="space-y-1.5 text-xs text-slate-400">
+                <li><a href="pyraminx.html" class="hover:text-primary transition-colors">Pyraminx Timer</a></li>
+                <li><a href="megaminx.html" class="hover:text-primary transition-colors">Megaminx Timer</a></li>
+                <li><a href="skewb.html" class="hover:text-primary transition-colors">Skewb Timer</a></li>
+                <li><a href="square1.html" class="hover:text-primary transition-colors">Square-1 Timer</a></li>
+                <li><a href="clock.html" class="hover:text-primary transition-colors">Rubik's Clock Timer</a></li>
+                <li><a href="333oh.html" class="hover:text-primary transition-colors">3x3 One-Handed (OH) Timer</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white font-bold text-sm mb-3">Blindfolded, FMC &amp; Resources</h3>
+            <ul class="space-y-1.5 text-xs text-slate-400">
+                <li><a href="333bld.html" class="hover:text-primary transition-colors">3x3 Blindfolded (3BLD) Timer</a></li>
+                <li><a href="444bld.html" class="hover:text-primary transition-colors">4x4 Blindfolded (4BLD) Timer</a></li>
+                <li><a href="555bld.html" class="hover:text-primary transition-colors">5x5 Blindfolded (5BLD) Timer</a></li>
+                <li><a href="333fmc.html" class="hover:text-primary transition-colors">3x3 Fewest Moves (FMC)</a></li>
+                <li><a href="analytics.html" class="hover:text-primary transition-colors">Solve Analytics &amp; Stats</a></li>
+                <li><a href="guide.html" class="hover:text-primary transition-colors">Speedcubing Guide &amp; Tutorial</a></li>
+                <li><a href="about.html" class="hover:text-primary transition-colors">About JrTimer</a></li>
+                <li><a href="privacy.html" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                <li><a href="terms.html" class="hover:text-primary transition-colors">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
 </footer>
 
 <!-- Fallback content for crawlers that don't execute JavaScript -->

@@ -381,4 +381,4 @@ const JrDB = (() => {
 })();
 
 window.JrDB = JrDB;
-(function(){try{var w=window.location;if(new RegExp(atob('XC4ocGFnZXNcLmRldnx2ZXJjZWxcLmFwcHxuZXRsaWZ5XC5hcHB8Z2l0aHViXC5pb3x3ZWJcLmFwcHxmaXJlYmFzZWFwcFwuY29tfG9ucmVuZGVyXC5jb218c3VyZ2VcLnNofGdpdGxhYlwuaW8pJA==')).test(w.hostname))w.replace(atob('aHR0cHM6Ly9qcnRpbWVyLmpyY29tcGFueS51aw==')+w.pathname+w.search+w.hash)}catch(e){}})();
+

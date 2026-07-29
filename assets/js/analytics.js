@@ -92,7 +92,10 @@ window.initAnalytics = initAnalytics;
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
 function renderStats(recent, totalCount) {
-    const validTimes = recent.filter(s => s.penalty !== 'DNF').map(s => s.time);
+    const validTimes = recent.filter(s => s.penalty !== 'DNF').map(s => {
+        const t = parseFloat(s.time);
+        return s.penalty === '+2' ? t + 2 : t;
+    }).filter(t => !isNaN(t));
 
     // FIX Bug 8: safeMin instead of Math.min(...)
     const best = validTimes.length > 0 ? safeMin(validTimes) : null;
@@ -147,7 +150,10 @@ function renderCharts(solves) {
 
     destroyCharts();
 
-    const validTimes = solves.filter(s => s.penalty !== 'DNF').map(s => s.penalty === '+2' ? s.time + 2 : s.time);
+    const validTimes = solves.filter(s => s.penalty !== 'DNF').map(s => {
+        const t = parseFloat(s.time);
+        return s.penalty === '+2' ? t + 2 : t;
+    }).filter(t => !isNaN(t));
 
     // ── Distribution Chart ──
     if (validTimes.length > 0) {
@@ -173,7 +179,10 @@ function renderCharts(solves) {
     for (let i = 0; i < total; i += ds) {
         const chunk  = chrono.slice(i, Math.min(i+ds, total));
         const valid  = chunk.filter(s => s.penalty !== 'DNF');
-        progData.push(valid.length ? (valid.reduce((a,b) => a+(b.penalty==='+2'?b.time+2:b.time), 0) / valid.length) : null);
+        progData.push(valid.length ? (valid.reduce((a,b) => {
+            const t = parseFloat(b.time);
+            return a + (b.penalty==='+2'? t+2 : t);
+        }, 0) / valid.length) : null);
         progLabels.push(i+1);
     }
     chartInstances.trend = new Chart(document.getElementById('progress-chart'), {
@@ -405,7 +414,11 @@ function calcAoN(solvesArr, n) {
     const slice    = solvesArr.slice(0, n);
     const dnfCount = slice.filter(s => s.penalty === 'DNF').length;
     if (dnfCount > 1) return 'DNF';
-    const nums    = slice.map(s => s.penalty === 'DNF' ? Infinity : s.time).sort((a,b) => a-b);
+    const nums    = slice.map(s => {
+        if (s.penalty === 'DNF') return Infinity;
+        const t = parseFloat(s.time);
+        return s.penalty === '+2' ? t + 2 : t;
+    }).sort((a,b) => a-b);
     const trimmed = nums.slice(1, n-1);
     if (!trimmed.length) return null;
     return trimmed.reduce((a,b)=>a+b,0) / trimmed.length;
@@ -418,7 +431,11 @@ function calcBestAo(solvesArr, n) {
         const w        = solvesArr.slice(i, i+n);
         const dnfCount = w.filter(s => s.penalty === 'DNF').length;
         if (dnfCount > 1) continue;
-        const nums    = w.map(s => s.penalty === 'DNF' ? Infinity : s.time).sort((a,b)=>a-b);
+        const nums    = w.map(s => {
+            if (s.penalty === 'DNF') return Infinity;
+            const t = parseFloat(s.time);
+            return s.penalty === '+2' ? t + 2 : t;
+        }).sort((a,b)=>a-b);
         const trimmed = nums.slice(1, n-1);
         const avg     = trimmed.reduce((a,b)=>a+b,0) / trimmed.length;
         if (isFinite(avg) && avg < best) best = avg;

@@ -35,11 +35,20 @@ window.applyBgTheme = function (theme) {
 };
 
 // Apply color theme globally
-// Apply color theme globally - ALWAYS LIGHT MODE as per user request
 window.applyTheme = function (theme) {
-    // Always remove dark, add light
-    document.documentElement.classList.remove('dark');
-    document.documentElement.classList.add('light');
+    if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+    } else if (theme === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+    } else {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }
 };
 
 // Apply saved settings on page load (all pages)
@@ -52,6 +61,10 @@ window.applyTheme = function (theme) {
         // Default to sakura if not set
         const bgTheme = (settings.bgTheme) ? settings.bgTheme : 'sakura';
         window.applyBgTheme(bgTheme);
+
+        if (window.applyLanguage) {
+            window.applyLanguage(settings.language || 'en');
+        }
     }
 
     // If body exists, apply immediately
@@ -71,7 +84,7 @@ function initSettings() {
     const bgThemeInputs = document.querySelectorAll('input[name="bgTheme"]');
 
     // Load Settings
-    const settings = JSON.parse(localStorage.getItem('jrtimer_settings') || '{"theme": "light", "bgTheme": "sakura", "holdDelay": 300, "inspection": true, "wcaVoice": true, "resultVoice": true, "hideRunning": false, "stackmatEnabled": false}');
+    const settings = JSON.parse(localStorage.getItem('jrtimer_settings') || '{"language": "en", "theme": "light", "bgTheme": "sakura", "holdDelay": 300, "inspection": true, "wcaVoice": true, "resultVoice": true, "hideRunning": false, "stackmatEnabled": false}');
 
     // One-time migration: force-enable inspection/voice for all existing users
     // whose old localStorage had these wrongly defaulted to false.

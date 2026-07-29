@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<!-- JrTimer Static Site — Pure front-end, no server-side code, safe to deploy on Cloudflare Pages -->
+<html lang="en" class="light">
+<head>
+
+
+    <!-- Google tag (gtag.js) - Replace YOUR_MEASUREMENT_ID with your own -->
+    <!--
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'YOUR_MEASUREMENT_ID');
+    </script>
+    -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- 🔍 SEO & GEO Meta — JrTimer 2026              -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <title>3x3 Rubik's Cube Timer & Official WCA Scrambler  &mdash; JrTimer</title>
+
+    <!-- Core Meta -->
+    <meta name="description" content="Professional 3x3 Rubik's Cube timer with WCA scrambles, Ao5/Ao12 statistics, 3D cube visualizer, and Stackmat support.">
+    <meta name="keywords" content="3x3 cube timer, 3x3 rubiks cube timer, cfop method, wca 3x3 scrambles, speedcube timer">
+    <meta name="author" content="JrTimer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="application-name" content="JrTimer">
+    <!-- Content-Security-Policy: prevents XSS even if an attacker modifies localStorage -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://analytics.google.com; connect-src 'self' https://cdn.jsdelivr.net https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;">
+    <meta name="generator" content="">
+    <meta name="rating" content="general">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://jrtimer.jrcompany.uk/3x3.html">
+
+    <!-- Hreflang: Multilingual Support -->
+    <link rel="alternate" hreflang="en" href="https://jrtimer.jrcompany.uk/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://jrtimer.jrcompany.uk/">
+    <link rel="alternate" hreflang="ja" href="https://jrtimer.jrcompany.uk/">
+    <link rel="alternate" hreflang="ko" href="https://jrtimer.jrcompany.uk/">
+    <link rel="alternate" hreflang="es" href="https://jrtimer.jrcompany.uk/">
+    <link rel="alternate" hreflang="de" href="https://jrtimer.jrcompany.uk/">
+    <link rel="alternate" hreflang="fr" href="https://jrtimer.jrcompany.uk/">
+    <link rel="alternate" hreflang="x-default" href="https://jrtimer.jrcompany.uk/">
+
+    <!-- Preconnect & DNS Prefetch (Performance) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+
+    <!-- PWA & Mobile -->
+    <meta name="theme-color" content="#137fec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101922" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="JrTimer">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/images/icon-512.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="JrTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer">
+    <meta property="og:description" content="A professional Rubik&#39;s Cube &amp; speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.">
+    <meta property="og:url" content="https://jrtimer.jrcompany.uk/">
+    <meta property="og:site_name" content="JrTimer">
+    <meta property="og:image:alt" content="JrTimer speedcubing timer with 3D cube visualization and session analytics">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:locale:alternate" content="ja_JP">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JrTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer">
+    <meta name="twitter:description" content="A professional Rubik&#39;s Cube &amp; speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.">
+    <meta name="twitter:image:alt" content="JrTimer speedcubing timer with 3D cube visualization">
+
+    <!-- Geo Tags -->
+    <!--
+    <meta name="geo.region" content="US">
+    <meta name="geo.placename" content="New York">
+    <meta name="geo.position" content="0;0">
+    <meta name="ICBM" content="0, 0">
+    -->
+    <meta name="distribution" content="global">
+    <meta name="target" content="all">
+    <meta name="audience" content="all">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "JrTimer",
+      "alternateName": ["JR Timer", "Rubiks Cube Timer", "Speedcubing Timer", "魔方計時器"],
+      "description": "A professional Rubik's Cube & speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.",
+      "url": "https://jrtimer.jrcompany.uk/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "Speedcubing Timer",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires JavaScript. Requires a modern browser with ES6 support.",
+      "softwareVersion": "2.1.0",
+      "datePublished": "2025-01-01",
+      "dateModified": "2026-07-04",
+      "inLanguage": ["en", "zh-Hant", "ja", "ko", "es", "de", "fr"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS — compiled static file (no CDN dependency) -->
+    <link rel="stylesheet" href="tailwind.css">
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Range Slider Styles for Settings */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #137fec;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+        /* Megaminx scramble uses \n line breaks — render correctly */
+        #scramble-display.megaminx-scramble {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body class="text-slate-900 dark:text-white font-display overflow-hidden h-screen flex flex-col">
+
+
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-nav-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden lg:hidden opacity-0 transition-opacity duration-300" onclick="toggleMobileNav()"></div>
+<div id="mobile-nav" class="fixed top-0 left-0 h-full w-[280px] bg-white dark:bg-slate-900 z-50 transform -translate-x-full transition-transform duration-300 ease-out lg:hidden shadow-2xl">
+    <div class="p-5 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-primary/5 to-transparent">
+        <div class="flex items-center gap-3">
+            <div class="size-11 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/30">
+                <span class="material-symbols-outlined text-[24px]">timer</span>
+            </div>
+            <div>
+                <h2 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">JrTimer</h2>
+            </div>
+        </div>
+    </div>
+    <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+        <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-primary/15 to-primary/5 text-primary border border-primary/20">
+            <span class="material-symbols-outlined text-[20px]">timer</span>
+            <span data-i18n="timer_333">3x3x3 Timer</span>
+        </a>
+        <a href="2x2.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+            <span data-i18n="timer_222">2x2x2 Cube</span>
+        </a>
+        <a href="4x4.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+            <span data-i18n="timer_444">4x4x4 Cube</span>
+        </a>
+        <a href="5x5.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+            <span data-i18n="timer_555">5x5x5 Cube</span>
+        </a>
+        <a href="pyraminx.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">change_history</span>
+            <span data-i18n="timer_pyram">Pyraminx</span>
+        </a>
+        <a href="megaminx.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">pentagon</span>
+            <span data-i18n="timer_minx">Megaminx</span>
+        </a>
+        <a href="skewb.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[18px]">extension</span>
+            <span data-i18n="timer_skewb">Skewb</span>
+        </a>
+        <a href="analytics.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+            <span data-i18n="analytics">Analytics</span>
+        </a>
+        <a href="guide.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-i18n="guide">Guide</span>
+        </a>
+        <a href="about.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[20px]">info</span>
+            <span data-i18n="about_jrtimer">About JrTimer</span>
+        </a>
+    </nav>
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 space-y-3">
+        <div>
+            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 block" data-i18n="select_language">選擇語言</label>
+            <select id="mobile-lang-select" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold rounded-xl px-4 py-3 shadow-sm">
+                <option value="en">English</option>
+                <option value="zh">繁體中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+            </select>
+        </div>
+        <div>
+            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 block" data-i18n="select_event">選擇項目</label>
+            <select id="mobile-event-select" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold rounded-xl px-4 py-3 shadow-sm">
+                <optgroup label="WCA Cubes">
+                <option selected value="333">3x3x3</option>
+                <option value="222">2x2x2</option>
+                <option value="444">4x4x4</option>
+                <option value="555">5x5x5</option>
+                <option value="666">6x6x6</option>
+                <option value="777">7x7x7</option>
+                </optgroup>
+                <optgroup label="WCA Others">
+                    <option value="pyram">Pyraminx</option>
+                    <option value="minx">Megaminx</option>
+                    <option value="skewb">Skewb</option>
+                    <option value="sq1">Square-1</option>
+                    <option value="clock">Clock</option>
+                </optgroup>
+                <optgroup label="Blindfolded">
+                    <option value="333bf">3x3 BLD</option>
+                    <option value="444bf">4x4 BLD</option>
+                    <option value="555bf">5x5 BLD</option>
+                </optgroup>
+                <optgroup label="More">
+                    <option value="333oh">3x3 OH</option>
+                    <option value="333fm">3x3 FMC</option>
+                </optgroup>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="flex-none flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3 sm:px-4 lg:px-6 py-2 sm:py-3 shadow-sm z-20">
+    <div class="flex items-center gap-2 sm:gap-3 lg:gap-6">
+        <button onclick="toggleMobileNav()" class="lg:hidden size-9 sm:size-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors">
+            <span class="material-symbols-outlined text-[22px] sm:text-[26px]">menu</span>
+        </button>
+        <div class="flex items-center gap-2">
+            <!-- 3D Rotating Cube -->
+            <div class="size-9 sm:size-10 lg:size-11 relative">
+                <div class="rubiks-cube">
+                    <div class="cube-3d">
+                        <div class="cube-face front">
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                        </div>
+                        <div class="cube-face back">
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                        </div>
+                        <div class="cube-face right">
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                        </div>
+                        <div class="cube-face left">
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                        </div>
+                        <div class="cube-face top">
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                        </div>
+                        <div class="cube-face bottom">
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                            <div class="cube-sticker"></div><div class="cube-sticker"></div><div class="cube-sticker"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 class="text-base sm:text-lg lg:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">JrTimer</h2>
+        </div>
+        <div class="hidden lg:block h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+        <nav class="hidden lg:flex items-center gap-1">
+            <a href="index.html" class="flex items-center gap-2 px-3 py-2 text-sm font-bold rounded-xl text-primary bg-primary/10 border border-primary/20">
+                <span class="material-symbols-outlined text-[18px]">timer</span>
+                <span data-i18n="timer">Timer</span>
+            </a>
+            <a href="analytics.html" class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined text-[18px]">analytics</span>
+                <span data-i18n="analytics">Analytics</span>
+            </a>
+            <a href="guide.html" class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                <span data-i18n="guide">Guide</span>
+            </a>
+            <a href="about.html" class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined text-[18px]">info</span>
+                <span data-i18n="about">About</span>
+            </a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-1 sm:gap-2 lg:gap-3">
+        <!-- Language Selector -->
+        <div class="relative group mr-1 sm:mr-2 z-50" style="display: flex !important; align-items: center;">
+            <select id="lang-select" class="appearance-none bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-bold rounded-lg pl-2 sm:pl-3 pr-6 sm:pr-8 py-1.5 sm:py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all focus:ring-2 focus:ring-primary/20 focus:border-primary focus:outline-none cursor-pointer shadow-sm min-w-[60px] sm:min-w-[80px]">
+                <option value="en">English</option>
+                <option value="zh">繁體中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1 sm:px-2 text-slate-400">
+                <span class="material-symbols-outlined text-[16px]">language</span>
+            </div>
+        </div>
+
+        <div class="relative">
+            <select id="event-select" class="appearance-none bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs lg:text-sm font-bold rounded-lg sm:rounded-xl pl-2 sm:pl-3 lg:pl-4 pr-6 sm:pr-8 lg:pr-10 py-1.5 sm:py-2 lg:py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all focus:ring-2 focus:ring-primary/20 focus:border-primary focus:outline-none cursor-pointer shadow-sm min-w-[80px] sm:min-w-[100px] lg:min-w-[140px]">
+                <optgroup label="WCA Cubes">
+                    <option selected value="333">3x3x3</option>
+                    <option value="222">2x2x2</option>
+                    <option value="444">4x4x4</option>
+                    <option value="555">5x5x5</option>
+                    <option value="666">6x6x6</option>
+                    <option value="777">7x7x7</option>
+                </optgroup>
+                <optgroup label="WCA Others">
+                    <option value="pyram">Pyraminx</option>
+                    <option value="minx">Megaminx</option>
+                    <option value="skewb">Skewb</option>
+                    <option value="sq1">Square-1</option>
+                    <option value="clock">Clock</option>
+                </optgroup>
+                <optgroup label="Blindfolded">
+                    <option value="333bf">3x3 BLD</option>
+                    <option value="444bf">4x4 BLD</option>
+                    <option value="555bf">5x5 BLD</option>
+                </optgroup>
+                <optgroup label="More">
+                    <option value="333oh">3x3 OH</option>
+                    <option value="333fm">3x3 FMC</option>
+                </optgroup>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1 sm:px-2 text-slate-400">
+                <span class="material-symbols-outlined text-[14px] sm:text-[18px]">expand_more</span>
+            </div>
+        </div>
+        <a href="#" onclick="toggleModal('settings-modal'); return false;" class="size-8 sm:size-9 lg:size-10 flex items-center justify-center rounded-lg sm:rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-primary transition-all shadow-sm">
+            <span class="material-symbols-outlined text-[18px] sm:text-[20px] lg:text-[22px]">settings</span>
+        </a>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+    <!-- Scrollable Content Area -->
+    <div class="flex-1 overflow-y-auto pb-16 lg:pb-0">
+        <div class="lg:grid lg:grid-cols-12 lg:gap-5 lg:p-5 lg:h-full">
+
+            <!-- Left Sidebar - Session List (Desktop Only) -->
+            <aside class="hidden lg:flex lg:col-span-2 flex-col glass-morphism rounded-2xl overflow-hidden max-h-[calc(100vh-100px)]">
+                <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-gradient-to-r from-slate-50 to-transparent dark:from-slate-800/50 flex-shrink-0">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Session 1</h3>
+                        <p class="text-xs text-slate-400 font-medium mt-0.5" id="session-count">0 solves</p>
+                    </div>
+                    <button id="new-session-btn" class="size-8 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-400 hover:text-primary transition-all" title="New Session">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                    </button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-2" id="solves-list"></div>
+                <div class="p-3 bg-slate-50/80 dark:bg-slate-800/50 flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 flex-shrink-0">
+                    <span><span data-i18n="session_mean">Mean</span>: <strong class="text-slate-900 dark:text-white" id="session-mean"></strong></span>
+                    <span><span data-i18n="best">Best</span>: <strong class="text-primary" id="session-best"></strong></span>
+                </div>
+            </aside>
+
+            <!-- Center - Timer Section -->
+            <section class="lg:col-span-7 xl:col-span-7 flex flex-col p-2 sm:p-3 lg:p-0 gap-2 lg:gap-3">
+
+                <!-- Scramble Card -->
+                <div class="w-full glass-morphism rounded-xl p-2 sm:p-3 relative flex-shrink-0 z-30 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary to-blue-600 rounded-l-xl"></div>
+                    <div class="flex justify-between items-center mb-1 ml-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[9px] sm:text-[10px] font-bold text-primary uppercase tracking-widest bg-primary/10 px-2 py-0.5 rounded-md">Scramble</span>
+                            <span id="scramble-length" class="text-[9px] sm:text-[10px] text-slate-400 font-mono"></span>
+                        </div>
+                        <div class="flex gap-0.5">
+                            <button id="copy-scramble-btn" class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-slate-400 hover:text-primary transition-colors" title="Copy" data-i18n-title="copy">
+                                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                            </button>
+                            <button id="new-scramble-btn" class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-slate-400 hover:text-primary transition-colors" title="New" data-i18n-title="new_scramble">
+                                <span class="material-symbols-outlined text-[16px]">refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Scramble + Cube Visualization in Row -->
+                    <div class="flex items-start gap-3 ml-1">
+                        <!-- Scramble Text -->
+                        <div id="scramble-display" class="flex-1 font-mono font-medium text-slate-800 dark:text-slate-200 leading-snug text-center break-words text-[11px] sm:text-xs lg:text-sm min-h-[60px] max-h-[80px] overflow-y-auto scrollbar-thin cursor-pointer hover:text-primary dark:hover:text-primary transition-colors" onclick="showScrambleModal()" data-i18n="loading_scramble">
+                            Loading scramble...
+                        </div>
+                        <!-- Cube Visualization -->
+                        <div id="cube-visualization" class="flex-shrink-0"></div>
+                    </div>
+                </div>
+
+                <!-- Timer Display -->
+                <div class="flex-1 flex items-center justify-center cursor-pointer select-none min-h-[140px] sm:min-h-[180px] lg:min-h-[220px] relative z-10" id="timer-area">
+                    <div class="flex items-center gap-4 lg:gap-6">
+                        <!-- Timer -->
+                        <div class="flex flex-col items-center">
+                            <div id="timer-container" class="timer-display relative flex items-baseline justify-center select-none text-slate-900 dark:text-slate-900">
+                                <h1 id="timer-display" class="text-[20vw] sm:text-[16vw] md:text-[14vw] lg:text-[120px] xl:text-[160px] font-mono font-black leading-none tracking-tighter tabular-nums transition-all duration-200">
+                                    0:00
+                                </h1>
+                                <span id="timer-decimals" class="text-[5vw] sm:text-[4vw] md:text-[3.5vw] lg:text-[40px] xl:text-[60px] font-mono font-bold text-slate-300 dark:text-slate-600 leading-none tracking-tighter tabular-nums">.00</span>
+                            </div>
+                            <div id="timer-hint" class="mt-2 flex items-center gap-1.5 text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full shadow-sm transition-opacity duration-300">
+                                <span class="material-symbols-outlined text-[14px]">touch_app</span>
+                                <span class="text-[10px] sm:text-xs font-semibold tracking-wide uppercase" data-i18n="press_space">PRESS SPACE TO START</span>
+                            </div>
+                            <!-- Stackmat status badge (hidden when stackmat disabled) -->
+                            <div id="stackmat-badge" class="hidden mt-2 flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full shadow-sm select-none">
+                                <span id="stackmat-dot" class="inline-block w-2 h-2 rounded-full bg-slate-400 flex-shrink-0"></span>
+                                <span id="stackmat-status-text" class="text-[10px] sm:text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400"></span>
+                                <span id="stackmat-live-time" class="font-mono text-[10px] sm:text-xs font-bold text-primary ml-1 hidden"></span>
+                            </div>
+                        </div>
+
+                        <!-- Controls on Right -->
+                        <div class="flex flex-col gap-2" id="timer-controls">
+                            <button id="penalty-plus2" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-3 py-2 rounded-lg font-bold text-xs hover:bg-amber-50 hover:border-amber-300 hover:text-amber-600 dark:hover:bg-amber-900/20 transition-all shadow-sm">+2</button>
+                            <button id="penalty-dnf" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-3 py-2 rounded-lg font-bold text-xs hover:bg-red-50 hover:border-red-300 hover:text-red-600 dark:hover:bg-red-900/20 transition-all shadow-sm">DNF</button>
+                            <button id="delete-solve" aria-label="Delete" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-all shadow-sm group flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px] group-hover:text-red-500 transition-colors">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar - Stats (Desktop Only) -->
+            <aside class="hidden lg:flex lg:col-span-3 flex-col gap-2 overflow-y-auto max-h-[calc(100vh-100px)]">
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="glass-morphism rounded-xl p-3 flex flex-col justify-between h-20 hover:transform hover:scale-105 transition-all duration-300">
+                        <span class="text-slate-500 font-bold text-[10px] uppercase tracking-wider">Ao5</span>
+                        <span class="text-2xl font-black text-slate-900 font-mono tracking-tight" id="stats-ao5"></span>
+                    </div>
+                    <div class="glass-morphism rounded-xl p-3 flex flex-col justify-between h-20 hover:transform hover:scale-105 transition-all duration-300">
+                        <span class="text-slate-500 font-bold text-[10px] uppercase tracking-wider">Ao12</span>
+                        <span class="text-xl font-black text-slate-900 font-mono tracking-tight" id="stats-ao12"></span>
+                    </div>
+                    <div class="glass-morphism rounded-xl p-3 flex flex-col justify-between h-20 hover:transform hover:scale-105 transition-all duration-300">
+                        <span class="text-slate-500 font-bold text-[10px] uppercase tracking-wider" data-i18n="best">Best</span>
+                        <span class="text-xl font-black text-primary font-mono tracking-tight" id="stats-best"></span>
+                    </div>
+                    <div class="glass-morphism rounded-xl p-3 flex flex-col justify-between h-20 hover:transform hover:scale-105 transition-all duration-300">
+                        <span class="text-slate-500 font-bold text-[10px] uppercase tracking-wider">Ao100</span>
+                        <span class="text-xl font-black text-slate-900 font-mono tracking-tight" id="stats-main-ao100"></span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-primary via-blue-500 to-indigo-600 text-white rounded-xl p-3 shadow-lg shadow-primary/20 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 size-24 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-blue-100 text-[10px] font-bold uppercase tracking-widest mb-0.5" data-i18n="session_best">🏆 Session Best</p>
+                                <p class="text-2xl font-black font-mono tracking-tight" id="stats-session-best"></p>
+                            </div>
+                            <div class="h-12 w-12 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-[28px]">emoji_events</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-morphism rounded-xl p-3 flex-1">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3" data-i18n="quick_stats">Quick Stats</h3>
+                    <div class="space-y-0">
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-sm text-slate-500">Best Ao5</span>
+                            <span class="text-sm font-bold text-slate-900 dark:text-white font-mono" id="stats-best-ao5"></span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-sm text-slate-500">Best Ao12</span>
+                            <span class="text-sm font-bold text-slate-900 dark:text-white font-mono" id="stats-best-ao12"></span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-sm text-slate-500">Best Ao100</span>
+                            <span class="text-sm font-bold text-slate-900 dark:text-white font-mono" id="stats-best-ao100"></span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+<!-- Full-screen overlay for tap-anywhere-to-stop while timer is running -->
+<div id="timer-running-overlay" class="fixed inset-0 z-[9999] hidden" style="touch-action:none;-webkit-tap-highlight-color:transparent;background:rgba(0,0,0,0.001);"></div>
+</main>
+
+<!-- Mobile Stats Bar - Fixed at Bottom -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 sm:px-2 py-2 grid grid-cols-4 gap-0.5 sm:gap-1 z-30 shadow-lg">
+    <div class="text-center py-0.5 sm:py-1">
+        <p class="text-[9px] sm:text-[10px] text-slate-400 font-semibold uppercase">Ao5</p>
+        <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white font-mono" id="mobile-ao5"></p>
+    </div>
+    <div class="text-center py-0.5 sm:py-1">
+        <p class="text-[9px] sm:text-[10px] text-slate-400 font-semibold uppercase">Ao12</p>
+        <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white font-mono" id="mobile-ao12"></p>
+    </div>
+    <div class="text-center py-0.5 sm:py-1">
+        <p class="text-[9px] sm:text-[10px] text-slate-400 font-semibold uppercase">Best</p>
+        <p class="text-sm sm:text-base font-black text-primary font-mono" id="mobile-best"></p>
+    </div>
+    <div class="text-center py-0.5 sm:py-1">
+        <p class="text-[9px] sm:text-[10px] text-slate-400 font-semibold uppercase">Ao100</p>
+        <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white font-mono" id="mobile-ao100"></p>
+    </div>
+</div>
+
+<script>
+function toggleMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    const overlay = document.getElementById('mobile-nav-overlay');
+    const isOpen = !nav.classList.contains('-translate-x-full');
+
+    if (isOpen) {
+        nav.classList.add('-translate-x-full');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+    } else {
+        overlay.classList.remove('hidden');
+        setTimeout(() => {
+            nav.classList.remove('-translate-x-full');
+            overlay.classList.remove('opacity-0');
+        }, 10);
+    }
+}
+</script>
+
+<!-- ======================================================
+     SPA MODALS (Analytics, Settings, Scramble, Edit)
+     ====================================================== -->
+
+<!-- Analytics Modal -->
+<div id="analytics-modal" class="fixed inset-0 z-50 hidden">
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleModal('analytics-modal')"></div>
+
+    <!-- Modal Content -->
+    <div class="absolute inset-x-0 bottom-0 lg:inset-0 lg:flex lg:items-center lg:justify-center pointer-events-none">
+        <div class="bg-white dark:bg-slate-900 w-full h-[90vh] lg:h-[85vh] lg:w-[1000px] lg:max-w-[95vw] rounded-t-2xl lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col pointer-events-auto transform transition-transform duration-300 translate-y-full lg:translate-y-0 lg:scale-95 opacity-0 nav-modal-content">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">analytics</span>
+                    <span data-i18n="results_analysis">成績分析</span>
+                </h2>
+                <button onclick="toggleModal('analytics-modal')" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="flex-1 overflow-y-auto p-4 lg:p-6 bg-slate-50/50 dark:bg-slate-900/50" id="analytics-container">
+                <div id="analytics-dashboard" class="w-full">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-6">
+                    <div class="glass-morphism p-4 rounded-xl">
+                        <p class="text-slate-500 text-xs font-medium" data-i18n="total_solves">總計次數</p>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1" id="analytics-total">-</h3>
+                    </div>
+                    <div class="glass-morphism p-4 rounded-xl">
+                        <p class="text-slate-500 text-xs font-medium" data-i18n="best_time">最佳單次</p>
+                        <h3 class="text-xl font-bold text-primary mt-1" id="analytics-best">-</h3>
+                    </div>
+                    <div class="glass-morphism p-4 rounded-xl">
+                        <p class="text-slate-500 text-xs font-medium">Ao100</p>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1" id="analytics-current-ao100-top">-</h3>
+                    </div>
+                    <div class="glass-morphism p-4 rounded-xl">
+                        <p class="text-slate-500 text-xs font-medium" data-i18n="std_dev">標準差</p>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1" id="analytics-sd">-</h3>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 mb-6">
+                    <!-- Time Distribution Chart -->
+                    <div class="glass-morphism rounded-xl p-4">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-[20px]">bar_chart</span>
+                            <span data-i18n="time_distribution">時間分佈</span>
+                        </h3>
+                        <div class="h-48">
+                            <canvas id="distribution-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Progress Chart -->
+                    <div class="glass-morphism rounded-xl p-4">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-500 text-[20px]">trending_up</span>
+                            <span data-i18n="progress_trend">進步趨勢</span>
+                        </h3>
+                        <div class="h-48">
+                            <canvas id="progress-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ao Trend Chart (Full Width) -->
+                <div class="glass-morphism rounded-xl p-4 mb-6">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-purple-500 text-[20px]">show_chart</span>
+                        <span data-i18n="ao_trend">Ao5 / Ao12 趨勢</span>
+                    </h3>
+                    <div class="h-48 lg:h-64">
+                        <canvas id="ao-trend-chart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-3 text-center">
+                            <p class="text-xs text-slate-500 uppercase font-bold mb-1">Best Ao5</p>
+                            <p class="text-lg font-bold text-primary font-mono" id="analytics-best-ao5">-</p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-3 text-center">
+                            <p class="text-xs text-slate-500 uppercase font-bold mb-1">Best Ao12</p>
+                            <p class="text-lg font-bold text-primary font-mono" id="analytics-best-ao12">-</p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-3 text-center">
+                            <p class="text-xs text-slate-500 uppercase font-bold mb-1">Best Ao50</p>
+                            <p class="text-lg font-bold text-primary font-mono" id="analytics-best-ao50">-</p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-3 text-center">
+                            <p class="text-xs text-slate-500 uppercase font-bold mb-1">Current Ao5</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-white font-mono" id="analytics-current-ao5">-</p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-3 text-center">
+                            <p class="text-xs text-slate-500 uppercase font-bold mb-1">Current Ao12</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-white font-mono" id="analytics-current-ao12">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Solves Table -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-amber-500 text-[20px]">history</span>
+                        <span data-i18n="recent_solves">最近成績</span>
+                        <span class="text-xs font-normal text-slate-400 ml-2" data-i18n="click_edit_hint">點擊編輯或刪除</span>
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left min-w-[600px]">
+                            <thead class="bg-slate-50 dark:bg-slate-900/50 text-slate-500 text-xs uppercase">
+                                <tr>
+                                    <th class="px-4 py-3">#</th>
+                                    <th class="px-4 py-3" data-i18n="time">時間</th>
+                                    <th class="px-4 py-3" data-i18n="scramble">打亂</th>
+                                    <th class="px-4 py-3 hidden sm:table-cell text-right" data-i18n="date">日期</th>
+                                    <th class="px-4 py-3 text-right" data-i18n="actions">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-table">
+                                <tr><td colspan="5" class="px-6 py-4 text-center text-slate-400" data-i18n="loading">載入中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="analytics-empty-state" class="hidden flex flex-col items-center justify-center min-h-[50vh] text-center text-slate-400">
+                    <span class="material-symbols-outlined text-[64px] mb-4 opacity-50">timer_off</span>
+                    <h3 class="text-xl font-bold mb-2 text-slate-600 dark:text-slate-300" data-i18n="no_solves_title">尚無成績記錄</h3>
+                    <p class="text-sm mb-6 opacity-75" data-i18n="no_solves_hint">開始計時後，您的統計數據將顯示在這裡。</p>
+                    <button onclick="toggleModal('analytics-modal')" class="px-6 py-2 bg-primary text-white rounded-lg font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow hover:scale-105 active:scale-95 duration-200">
+                        <span class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                            <span data-i18n="start_timer">開始計時</span>
+                        </span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settings-modal" class="fixed inset-0 z-50 hidden">
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleModal('settings-modal')"></div>
+
+    <!-- Modal Content -->
+    <div class="absolute inset-x-0 bottom-0 lg:inset-0 lg:flex lg:items-center lg:justify-center pointer-events-none">
+        <div class="bg-white dark:bg-slate-900 w-full h-[90vh] lg:h-[85vh] lg:w-[800px] lg:max-w-[95vw] rounded-t-2xl lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col pointer-events-auto transform transition-transform duration-300 translate-y-full lg:translate-y-0 lg:scale-95 opacity-0 nav-modal-content">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-slate-500">settings</span> <span data-i18n="settings">Settings</span>
+                </h2>
+                <button onclick="toggleModal('settings-modal')" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="flex-1 overflow-y-auto p-4 lg:p-6 bg-slate-50/50 dark:bg-slate-900/50">
+                <div class="space-y-4 lg:space-y-6">
+                    <!-- Theme Settings -->
+                    <div class="glass-morphism rounded-xl p-4 lg:p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-2 bg-primary/10 rounded-lg text-primary">
+                                <span class="material-symbols-outlined">palette</span>
+                            </div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="appearance_settings">外觀設定</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Background Theme -->
+                            <div>
+                                <label class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3 block" data-i18n="bg_theme">背景主題</label>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="none" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-all hover:scale-105 hover:shadow-md relative overflow-hidden group">
+                                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1" data-i18n="minimal">✨ 簡約</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="sakura" class="hidden peer" checked>
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-sakura flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">🌸</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="ocean" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-ocean flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">🌊</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="sunset" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-sunset flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">🍁</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="lavender" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-lavender flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">💜</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="mint" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-mint flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">🌿</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="fire" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-fire flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">🔥</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="ice" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-ice flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">❄️</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="midnight" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-midnight flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">🌙</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="bgTheme" value="neon" class="hidden peer">
+                                        <div class="peer-checked:ring-2 peer-checked:ring-primary h-20 rounded-2xl theme-neon flex items-center justify-center relative overflow-hidden transition-transform hover:scale-105">
+                                            <span class="text-2xl">🌈</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timer Settings -->
+                    <div class="glass-morphism rounded-xl p-4 lg:p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg text-blue-600 dark:text-blue-400">
+                                <span class="material-symbols-outlined">timer</span>
+                            </div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="timer_settings">計時器設定</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Language Selection in Settings -->
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="select_language">選擇語言</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="language_hint">Change the application language</p>
+                                </div>
+                                <select id="settings-lang-select" class="bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2 text-sm font-semibold">
+                                    <option value="en">English</option>
+                                    <option value="zh">繁體中文</option>
+                                    <option value="ja">日本語</option>
+                                    <option value="ko">한국어</option>
+                                    <option value="es">Español</option>
+                                    <option value="de">Deutsch</option>
+                                    <option value="fr">Français</option>
+                                </select>
+                            </div>
+                            <div class="h-px bg-slate-100 dark:bg-slate-800 my-2"></div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="hold_delay">啟動延遲</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="hold_delay_hint">按住空白鍵後需等待的時間</p>
+                                </div>
+                                <select id="hold-delay" class="bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2 text-sm">
+                                    <option value="0" data-i18n="none">無</option>
+                                    <option value="300" selected>0.3 秒</option>
+                                    <option value="550">0.55 秒 (WCA)</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="inspection">WCA 觀察時間</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="inspection_hint">15秒觀察倒數計時</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="inspection-toggle" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="hide_running">隱藏計時中數字</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="hide_running_hint">計時時只顯示 "Solving..."</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="hide-running" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="manual_input">手動輸入成績</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="manual_input_hint">使用鍵盤輸入成績，而非計時器</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="manual-input-toggle" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Tools -->
+                    <div class="glass-morphism rounded-xl p-4 lg:p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg text-indigo-600 dark:text-indigo-400">
+                                <span class="material-symbols-outlined">network_intelligence</span>
+                            </div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="advanced_tools">實用工具</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="wca_voice">WCA 語音提示</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="wca_voice_hint">觀察時間 8 秒與 12 秒時語音提醒</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="wca-voice-toggle" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="result_voice">成績語音報讀</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="result_voice_hint">計時結束後自動報出成績</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="result-voice-toggle" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white" data-i18n="scramble_size">打亂字體大小</p>
+                                    <p class="text-xs text-slate-500 pt-1" data-i18n="scramble_size_hint">調整打亂公式顯示大小</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="changeScrambleSize(-1)" class="p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-400 hover:text-primary">
+                                        <span class="material-symbols-outlined text-[18px]">remove</span>
+                                    </button>
+                                    <span id="scramble-size-display" class="font-mono font-bold text-sm w-8 text-center">100%</span>
+                                    <button onclick="changeScrambleSize(1)" class="p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-400 hover:text-primary">
+                                        <span class="material-symbols-outlined text-[18px]">add</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stackmat External Timer -->
+                    <div class="glass-morphism rounded-xl p-4 lg:p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg text-emerald-600 dark:text-emerald-400">
+                                <span class="material-symbols-outlined">timer</span>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="stackmat">External Timer (Stackmat)</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="stackmat_hint">Connect the Stackmat audio output to your computer's mic input</p>
+                            </div>
+                        </div>
+
+                        <!-- Enable toggle -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <p class="text-sm font-medium text-slate-900 dark:text-white" data--i18n="stackmat">Stackmat Mode</p>
+                                <p class="text-xs text-slate-500 pt-0.5" id="stackmat-settings-status" data-i18n="stackmat_no_signal">No Signal</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="stackmat-enabled-toggle" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <!-- Connect/Disconnect button -->
+                        <div id="stackmat-controls" class="hidden space-y-3">
+                            <button id="stackmat-connect-btn" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-emerald-50 dark:bg-emerald-900/20 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 rounded-xl font-medium text-sm transition-colors border border-emerald-200 dark:border-emerald-800">
+                                <span class="material-symbols-outlined text-[20px]">mic</span>
+                                <span id="stackmat-connect-label" data-i18n="stackmat_connect">Connect</span>
+                            </button>
+
+                            <!-- Signal level / status indicator -->
+                            <div id="stackmat-signal-row" class="flex items-center gap-3 px-1">
+                                <div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div id="stackmat-signal-bar" class="h-full w-0 bg-emerald-500 rounded-full transition-all duration-150"></div>
+                                </div>
+                                <span id="stackmat-signal-label" class="text-[10px] font-semibold text-slate-400 w-20 text-right"></span>
+                            </div>
+
+                            <!-- Cable tip -->
+                            <p class="text-xs text-slate-400 dark:text-slate-500 flex items-start gap-1.5">
+                                <span class="material-symbols-outlined text-[14px] mt-0.5 flex-shrink-0">cable</span>
+                                <span data-i18n="stackmat_cable_tip">Tip: Use a 3.5mm TRS → TRRS adapter if your computer only has one audio jack.</span>
+                            </p>
+                        </div>
+
+                        <!-- Error message -->
+                        <div id="stackmat-error" class="hidden mt-3 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+                            <p id="stackmat-error-text" class="text-xs text-red-600 dark:text-red-400"></p>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="glass-morphism rounded-xl p-4 lg:p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg text-red-600 dark:text-red-400">
+                                <span class="material-symbols-outlined">database</span>
+                            </div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="data_management">資料管理</h2>
+                        </div>
+                        <div class="space-y-3">
+                            <button id="clear-data" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 rounded-xl font-medium text-sm transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">delete_forever</span>
+                                <span data-i18n="clear_data">清除所有資料</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal (Required by Analytics) -->
+<div id="edit-modal" class="fixed inset-0 bg-black/50 z-[60] hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-md p-6 relative">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4" data-i18n="edit_solve">編輯成績</h3>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" data-i18n="penalty">懲罰</label>
+                <div class="flex gap-2">
+                    <button id="edit-penalty-none" class="flex-1 py-2 rounded-lg bg-primary text-white text-sm font-bold">OK</button>
+                    <button id="edit-penalty-2" class="flex-1 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 text-sm font-bold">+2</button>
+                    <button id="edit-penalty-dnf" class="flex-1 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 text-sm font-bold">DNF</button>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" data-i18n="comment">評論</label>
+                <textarea id="edit-comment" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm" rows="3"></textarea>
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button id="delete-solve-btn" class="px-4 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-bold hover:bg-red-100" data-i18n="delete">刪除</button>
+                <div class="flex-1"></div>
+                <button onclick="document.getElementById('edit-modal').classList.add('hidden')" class="px-4 py-2 text-slate-500 font-bold text-sm hover:underline" data-i18n="cancel">取消</button>
+                <button id="save-edit-btn" class="px-6 py-2 bg-primary text-white rounded-lg font-bold text-sm shadow-lg shadow-primary/30" data-i18n="save">儲存</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scramble Detail Modal -->
+<div id="scramble-modal" class="fixed inset-0 z-50 hidden">
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleModal('scramble-modal')"></div>
+
+    <!-- Modal Content -->
+    <div class="absolute inset-x-0 bottom-0 lg:inset-0 lg:flex lg:items-center lg:justify-center pointer-events-none">
+        <div class="bg-white dark:bg-slate-900 w-full lg:w-[700px] lg:max-w-[90vw] rounded-t-2xl lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col pointer-events-auto transform transition-transform duration-300 translate-y-full lg:translate-y-0 lg:scale-95 opacity-0 nav-modal-content">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">shuffle</span>
+                    <span data-i18n="scramble_detail">打亂公式詳情</span>
+                </h2>
+                <button onclick="toggleModal('scramble-modal')" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Scramble Display -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <div class="glass-morphism rounded-xl p-6">
+                    <p id="modal-scramble-text" class="font-mono text-base lg:text-lg leading-relaxed text-slate-800 dark:text-slate-200 break-words text-center select-all">
+                        Loading...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer with Copy Button -->
+            <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50">
+                <button onclick="copyScramble(event)" class="flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary/90 text-white font-medium rounded-xl transition-colors shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">content_copy</span>
+                    <span data-i18n="copy">複製</span>
+                </button>
+                <button onclick="toggleModal('scramble-modal')" class="px-4 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium rounded-xl transition-colors" data-i18n="close">
+                    關閉
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+
+    const isOpening = modal.classList.contains('hidden');
+
+    // Close all other modals first
+    document.querySelectorAll('.fixed.inset-0.z-50').forEach(m => {
+        if (m.id !== modalId && !m.classList.contains('hidden')) {
+            m.classList.add('hidden');
+            const content = m.querySelector('.nav-modal-content');
+            if (content) {
+                content.classList.remove('lg:scale-100', 'translate-y-0', 'opacity-100');
+                content.classList.add('translate-y-full', 'lg:scale-95', 'opacity-0');
+            }
+        }
+    });
+
+    if (isOpening) {
+        modal.classList.remove('hidden');
+        const content = modal.querySelector('.nav-modal-content');
+        if (content) {
+            setTimeout(() => {
+                content.classList.remove('translate-y-full', 'lg:scale-95', 'opacity-0');
+                content.classList.add('translate-y-0', 'lg:scale-100', 'opacity-100');
+            }, 10);
+        }
+        window.dispatchEvent(new Event('resize'));
+        if (modalId === 'analytics-modal' && typeof window.initAnalytics === 'function') {
+            window.initAnalytics();
+        }
+    } else {
+        const content = modal.querySelector('.nav-modal-content');
+        if (content) {
+            content.classList.remove('translate-y-0', 'lg:scale-100', 'opacity-100');
+            content.classList.add('translate-y-full', 'lg:scale-95', 'opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        } else {
+            modal.classList.add('hidden');
+        }
+    }
+}
+
+function showScrambleModal() {
+    const scrambleText = document.getElementById('scramble-display')?.textContent || '';
+    const modalScramble = document.getElementById('modal-scramble-text');
+    if (modalScramble) modalScramble.textContent = scrambleText;
+    toggleModal('scramble-modal');
+}
+
+function showScrambleFromHistory(scrambleText, event) {
+    if (event) event.stopPropagation();
+    const modalScramble = document.getElementById('modal-scramble-text');
+    if (modalScramble) modalScramble.textContent = scrambleText || 'No scramble available';
+    toggleModal('scramble-modal');
+}
+
+function copyScramble(e) {
+    const scrambleText = document.getElementById('modal-scramble-text')?.textContent || '';
+    navigator.clipboard.writeText(scrambleText).then(() => {
+        const btn = (e?.target || e?.srcElement)?.closest('button');
+        const icon = btn?.querySelector('.material-symbols-outlined');
+        if (icon) {
+            icon.textContent = 'check';
+            setTimeout(() => icon.textContent = 'content_copy', 1500);
+        }
+    }).catch(() => {
+        // Clipboard API failed — silently ignore (non-HTTPS or denied)
+    });
+}
+</script>
+
+<!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
+        <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
+            <h2 class="text-2xl font-bold mb-4 text-primary">3x3x3 Speedcubing & CFOP Guide</h2>
+            <p class="mb-4 text-sm leading-relaxed">The 3x3x3 Rubik's Cube is the flagship WCA speedcubing event. Solvers worldwide compete using CFOP (Cross, F2L, OLL, PLL) and Roux methods.</p>
+        </section>
+<!-- SEO & Multi-Page Footer -->
+<footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="material-symbols-outlined text-primary text-2xl">timer</span>
+                <span class="text-white font-extrabold text-lg tracking-tight">JrTimer</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                Professional online Rubik's Cube &amp; speedcubing timer with official WCA scrambles, Ao5/Ao12 statistics, Stackmat integration, 3D cube visualizer, and IndexedDB local storage.
+            </p>
+            <p class="text-xs text-slate-500">&copy; 2025–2026 JrTimer. Free open-source speedcubing application.</p>
+        </div>
+        <div>
+            <h3 class="text-white font-bold text-sm mb-3">WCA Cubes</h3>
+            <ul class="space-y-1.5 text-xs text-slate-400">
+                <li><a href="index.html" class="hover:text-primary transition-colors">3x3x3 Rubik's Cube Timer</a></li>
+                <li><a href="2x2.html" class="hover:text-primary transition-colors">2x2x2 Pocket Cube Timer</a></li>
+                <li><a href="4x4.html" class="hover:text-primary transition-colors">4x4x4 Rubik's Revenge Timer</a></li>
+                <li><a href="5x5.html" class="hover:text-primary transition-colors">5x5x5 Professor's Cube Timer</a></li>
+                <li><a href="6x6.html" class="hover:text-primary transition-colors">6x6x6 Cube Timer</a></li>
+                <li><a href="7x7.html" class="hover:text-primary transition-colors">7x7x7 Cube Timer</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white font-bold text-sm mb-3">Side &amp; Special Events</h3>
+            <ul class="space-y-1.5 text-xs text-slate-400">
+                <li><a href="pyraminx.html" class="hover:text-primary transition-colors">Pyraminx Timer</a></li>
+                <li><a href="megaminx.html" class="hover:text-primary transition-colors">Megaminx Timer</a></li>
+                <li><a href="skewb.html" class="hover:text-primary transition-colors">Skewb Timer</a></li>
+                <li><a href="square1.html" class="hover:text-primary transition-colors">Square-1 Timer</a></li>
+                <li><a href="clock.html" class="hover:text-primary transition-colors">Rubik's Clock Timer</a></li>
+                <li><a href="333oh.html" class="hover:text-primary transition-colors">3x3 One-Handed (OH) Timer</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white font-bold text-sm mb-3">Blindfolded, FMC &amp; Resources</h3>
+            <ul class="space-y-1.5 text-xs text-slate-400">
+                <li><a href="333bld.html" class="hover:text-primary transition-colors">3x3 Blindfolded (3BLD) Timer</a></li>
+                <li><a href="444bld.html" class="hover:text-primary transition-colors">4x4 Blindfolded (4BLD) Timer</a></li>
+                <li><a href="555bld.html" class="hover:text-primary transition-colors">5x5 Blindfolded (5BLD) Timer</a></li>
+                <li><a href="333fmc.html" class="hover:text-primary transition-colors">3x3 Fewest Moves (FMC)</a></li>
+                <li><a href="analytics.html" class="hover:text-primary transition-colors">Solve Analytics &amp; Stats</a></li>
+                <li><a href="guide.html" class="hover:text-primary transition-colors">Speedcubing Guide &amp; Tutorial</a></li>
+                <li><a href="about.html" class="hover:text-primary transition-colors">About JrTimer</a></li>
+                <li><a href="privacy.html" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                <li><a href="terms.html" class="hover:text-primary transition-colors">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<!-- Fallback content for crawlers that don't execute JavaScript -->
+<noscript>
+    <div style="padding:40px;max-width:800px;margin:0 auto;font-family:system-ui,sans-serif;">
+        <h1>JrTimer — Professional Rubik's Cube &amp; Speedcubing Timer</h1>
+        <p>JrTimer is a free, professional online Rubik's Cube timer with official WCA scrambles, Ao5/Ao12 statistics, 2D/3D cube visualization, Stackmat support, and PWA offline capability.</p>
+        <p>This application requires JavaScript to run. Please enable JavaScript in your browser to use JrTimer.</p>
+        <h2>Key Features</h2>
+        <ul>
+            <li>WCA scrambles for all events: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7, Megaminx, Pyraminx, Skewb, Square-1, Clock</li>
+            <li>Ao5, Ao12, Ao50, Ao100 session statistics with personal best tracking</li>
+            <li>Stackmat timer support via microphone input</li>
+            <li>15-second WCA inspection with voice alerts</li>
+            <li>Dark mode and multiple visual themes</li>
+            <li>Multi-language: English, 繁體中文, 日本語, 한국어, Español, Deutsch, Français</li>
+            <li>Works offline as a PWA — install on any device</li>
+        </ul>
+    </div>
+</noscript>
+
+<!-- ======================================================
+     JavaScript — Load in dependency order
+     ====================================================== -->
+<!-- db.js MUST be first: provides JrDB (IndexedDB wrapper) used by all other modules -->
+<script src="assets/js/db.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/scramble.js"></script>
+<script src="assets/js/cube.js"></script>
+<script src="assets/js/puzzle-viz.js"></script>
+<script src="assets/js/timer.js"></script>
+<script src="assets/js/stackmat.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/settings.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
