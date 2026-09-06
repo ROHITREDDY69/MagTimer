@@ -1165,9 +1165,36 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">Megaminx Speedcubing Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">Megaminx features 12 pentagonal faces. Official scrambles use R++/R-- and D++/D-- notation, fully supported by JrTimer.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">Megaminx Timer ??Official WCA Scrambles &amp; Speedsolving Guide</h2>
+      <p class="mb-4 text-sm leading-relaxed">The Megaminx is a dodecahedron-shaped twisty puzzle with 12 pentagonal faces, each surrounded by 5 edge pieces and 5 corner pieces. It is an official WCA speedcubing event and one of the most visually striking puzzles in competitive cubing. Despite its intimidating appearance, the Megaminx can be solved using extended layer-by-layer techniques familiar to any Rubik&#39;s Cube solver. JrTimer generates WCA-compliant Megaminx scrambles for efficient training.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Megaminx Structure &amp; Overview</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Megaminx has 12 faces, 20 corners, 30 edges, and 12 fixed centers. A fully scrambled Megaminx has approximately 1.01 &#215; 10&#868; possible states ??far more than the Rubik&#39;s Cube&#39;s 4.33 &#215; 10&#185;&#8313; positions. Its 12-color scheme requires strong color recognition and efficient layer-by-layer pattern recognition across all 12 faces.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Megaminx Solving Methods</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>Layer by Layer (LBL):</strong> The standard approach for Megaminx. Solve the top layer (first face + first ring of edges and corners), then work layer by layer toward the opposite face. The last layer uses Megaminx-specific OLL and PLL algorithms adapted from 3x3 techniques.</li>
+        <li><strong>Pairs/F2L-Based:</strong> Advanced solvers apply F2L-like pair-building to the Megaminx, simultaneously inserting corner-edge pairs into each layer rather than solving corners and edges separately. This method significantly reduces total move count.</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Megaminx single world record is <strong>24.45 seconds</strong> by Callum Gooch (UK), and the average world record is <strong>27.68 seconds</strong>, also held by Callum Gooch. Common milestones for Megaminx: sub-5 minutes (beginner), sub-3 minutes, sub-2 minutes, sub-1:30, and sub-1 minute for elite competitors.</p>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Using JrTimer for Megaminx Training</h3>
+      <p class="mb-3 text-sm leading-relaxed">JrTimer displays full WCA Megaminx scrambles in the standard notation format (moves denoted as U, R, D, DR, DL, F, BL, BR, etc. with clockwise/counterclockwise modifiers). The session statistics panel tracks your single, Ao5, Ao12, and personal bests for consistent progress monitoring over your training sessions.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your Megaminx Times</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li>Master a consistent color scheme orientation ??always start from the same face and work in the same rotational direction to build pattern recognition</li>
+        <li>Practice F2L-style pair building for each layer to dramatically reduce your total move count</li>
+        <li>Drill the Megaminx last-layer algorithms until recognition and execution are both under 3 seconds each</li>
+        <li>Build up consistent rotation habits ??many solvers prefer to hold the Megaminx in a fixed grip and only rotate for the last layer</li>
+        <li>Use JrTimer&#39;s Ao5 and Ao12 to track progress ??Megaminx improvement tends to plateau, and statistics help identify where to focus training</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Recommended Hardware</h3>
+      <p class="text-sm leading-relaxed">Top Megaminx competitors favor puzzles such as the YJ MGC Megaminx M V2, MoYu AoHun WRM Megaminx, or GAN Megaminx M. Good corner-cutting and smooth turning are critical for fast Megaminx solving.</p>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

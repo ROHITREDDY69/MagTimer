@@ -1165,9 +1165,37 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">3x3x3 Speedcubing & CFOP Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">The 3x3x3 Rubik's Cube is the flagship WCA speedcubing event. Solvers worldwide compete using CFOP (Cross, F2L, OLL, PLL) and Roux methods.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">3x3 Rubik&#39;s Cube Timer &amp; WCA Scramble Generator</h2>
+      <p class="mb-4 text-sm leading-relaxed">The 3x3x3 Rubik&#39;s Cube, invented by Ern&#337; Rubik in 1974, is the most iconic puzzle in speedcubing and the flagship event of World Cube Association (WCA) competitions worldwide. JrTimer provides an official WCA-compliant 3x3 timer with real-time random-state scramble generation, allowing you to train under authentic competition conditions from anywhere.</p>
+      <p class="mb-4 text-sm leading-relaxed">Press <strong>Space</strong> to start your WCA inspection (up to 15 seconds), hold Space to arm the timer, release to begin timing your solve, then press any key to stop. Your Ao5, Ao12, Ao50, Ao100, and session mean are automatically tracked in the statistics panel.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">CFOP Method ??The World&#39;s Most Popular Speedcubing System</h3>
+      <p class="mb-3 text-sm leading-relaxed">CFOP (developed by Jessica Fridrich) is used by the vast majority of sub-20 second speedcubers. It breaks the solve into four distinct steps:</p>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>Cross:</strong> Build a cross on the bottom face by solving four edge pieces. Expert solvers plan the entire Cross during the 15-second inspection period, aiming for a sub-1.5 second cross execution.</li>
+        <li><strong>First Two Layers (F2L):</strong> Simultaneously pair a corner with its adjacent edge and insert both into one of the four F2L slots. Efficient F2L with continuous lookahead separates advanced solvers from beginners.</li>
+        <li><strong>OLL (Orientation of Last Layer):</strong> Orient all 9 last-layer pieces so the top face shows a single color. Two-look OLL uses 9 algorithms; full OLL requires learning all 57 cases.</li>
+        <li><strong>PLL (Permutation of Last Layer):</strong> Permute the last-layer pieces into their correct positions. There are 21 PLL cases (including the trivial skip), each solvable in one algorithm.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Roux Method &amp; Other Approaches</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Roux method (by Gilles Roux) is a block-building approach favored for its low move count and heavy use of M-slice moves. Roux solvers build two 1x2x3 blocks on opposite sides of the cube, orient the corners of the top layer (CMLL), and finish with an intuitive last-six-edges (LSE) step.</p>
+      <p class="mb-3 text-sm leading-relaxed">Other notable methods include <strong>ZZ</strong> (EO-Line first, then block-building with zero cube rotations), <strong>Petrus</strong> (block-building with EO correction), and <strong>SSC</strong> for speedsolvers who prefer non-CFOP approaches.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records &amp; Competitive Milestones</h3>
+      <p class="mb-3 text-sm leading-relaxed">The 3x3x3 single world record is <strong>3.13 seconds</strong> by Max Park (USA), set at Pride in Long Beach 2023. The official average world record is <strong>4.09 seconds</strong>, also held by Max Park. Common training milestones for speedcubers are sub-2 minutes (beginner), sub-1 minute, sub-30 seconds, sub-20 seconds, and the coveted sub-10 seconds.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your 3x3 Times</h3>
+      <ul class="list-disc pl-5 text-sm space-y-1.5">
+        <li>Practice Cross planning during inspection until your Cross takes under 1.5 seconds consistently</li>
+        <li>Learn all 42 two-look OLL algorithms before progressing to full OLL</li>
+        <li>Focus on smooth, rotation-free F2L with lookahead to eliminate pauses</li>
+        <li>Use JrTimer&#39;s solve history to identify which step ??Cross, F2L, OLL, or PLL ??is your consistent bottleneck</li>
+        <li>Drill PLL recognition until you can identify every case within 0.3 seconds</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

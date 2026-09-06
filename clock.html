@@ -1165,9 +1165,34 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">Rubik's Clock Speedcubing Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">Rubik's Clock is a double-sided dial puzzle with 4 corner pins. Practice official dial rotations and pin flips with JrTimer.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">Rubik&#39;s Clock Timer ??Official WCA Scrambles &amp; Speedsolving Guide</h2>
+      <p class="mb-4 text-sm leading-relaxed">Rubik&#39;s Clock is one of the most unique official WCA speedcubing events, featuring a flat, circular puzzle with 18 independent clock dials (9 on each side). Unlike all other WCA puzzles, Rubik&#39;s Clock is solved by rotating its 4 corner pins and 4 face wheels to set all 18 dials pointing to the 12 o&#39;clock position simultaneously. JrTimer generates official WCA Clock scrambles using the standard pin-based notation system.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Rubik&#39;s Clock Structure</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Clock has two sides (front and back), each containing 9 dial positions arranged in a 3x3 grid. The 4 corner pins (Up-Left, Up-Right, Down-Left, Down-Right) control which dials move when the face wheels are rotated. The pin configuration determines which of the 9 dials on each face rotate together when a wheel is turned. Understanding which pins affect which dials is the foundation of efficient Clock solving.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Clock Solving Methods</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>Standard Beginner Method:</strong> Solve one side completely, then flip and solve the other side using pin configurations that don&#39;t disturb the solved face. Straightforward but often inefficient due to the number of steps.</li>
+        <li><strong>Algorithmic (Haraldsson-Eggert) Method:</strong> The most widely used competitive method. Solve specific dial positions using predetermined algorithms matched to pin configurations. With practice, this method can be executed in under 6 seconds per solve.</li>
+        <li><strong>Lin Method:</strong> Solve both sides simultaneously using a highly optimized sequence that minimizes total wheel rotations. Requires extensive pattern recognition training but used by the fastest Clock solvers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records &amp; Competitive Goals</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Rubik&#39;s Clock single world record is <strong>2.54 seconds</strong> by Uma Kanthan (USA), and the average world record is <strong>3.28 seconds</strong>, also held by Uma Kanthan. Clock records have been broken frequently as optimized scramble-specific algorithm sequences become more refined. Common milestones: sub-30 seconds (beginner), sub-15 seconds, sub-8 seconds, and sub-5 seconds for competitive solving.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Understanding WCA Clock Scrambles</h3>
+      <p class="mb-3 text-sm leading-relaxed">WCA Clock scrambles use a notation specifying pin states and rotation amounts for each face wheel. The scramble format includes moves like "UR5+" (Up-Right wheel rotated 5 clicks clockwise with certain pins up) and "All3+" (all dials rotated 3 clicks clockwise). JrTimer displays and applies these scrambles correctly so your puzzle matches the expected scrambled state.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your Clock Times</h3>
+      <ul class="list-disc pl-5 text-sm space-y-1.5">
+        <li>Practice applying scrambles consistently so your pin configuration always matches the WCA scramble before timing begins</li>
+        <li>Drill algorithm recognition for all common pin configurations until you can identify the correct algorithm within 0.5 seconds</li>
+        <li>Use one-look execution ??advanced Clock solvers execute without pausing between face turns</li>
+        <li>Track your Ao5 and Ao12 in JrTimer to measure consistency, which is paramount for Clock competition performance</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

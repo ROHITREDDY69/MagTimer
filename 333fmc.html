@@ -1165,9 +1165,36 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">3x3 Fewest Moves (FMC) Challenge</h2>
-            <p class="mb-4 text-sm leading-relaxed">Find the shortest written solution using Blockbuilding, NISS, Insertion finding, and Domino Reduction.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">3x3 Fewest Moves (FMC) Timer ??WCA Scrambles &amp; FMC Strategy Guide</h2>
+      <p class="mb-4 text-sm leading-relaxed">Fewest Moves Challenge (FMC) is the most intellectually demanding WCA speedcubing event. Unlike all other events, FMC is not timed by speed ??competitors have exactly 60 minutes to find the shortest possible solution (measured in Half Turn Metric, or HTM) for a given scramble. Written paper solutions are submitted after the time limit. JrTimer provides official WCA FMC scrambles for practice sessions so you can develop your solution-finding strategy.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">What is Half Turn Metric (HTM)?</h3>
+      <p class="mb-3 text-sm leading-relaxed">In FMC, each face move (whether 90&#176; or 180&#176;) counts as exactly 1 move in Half Turn Metric. Wide moves count as 1 move; slice moves (like M, E, S) count as 2 moves. An FMC solution of 20 HTM is considered very good for most competitors, while elite solvers regularly achieve 18 HTM or fewer. The official world record mean is <strong>19.00</strong> by Cale Schoon (USA).</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Core FMC Techniques</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>Blockbuilding (EO-First or Direct):</strong> Build 1x2x3 or 2x2x3 block structures to create a skeleton toward a known last-layer state. Efficient blockbuilding is the foundation of competitive FMC.</li>
+        <li><strong>NISS (Normal-Inverse Scramble Switching):</strong> Alternate between working on the normal scramble and its inverse during solution exploration, allowing blocks built in the inverse sequence to be concatenated with normal blocks for very efficient overall solutions.</li>
+        <li><strong>Skeleton + Insertions:</strong> Find a near-solution (skeleton) that leaves only 3 or 4 pieces unsolved, then search for efficient algorithms to insert into the skeleton that fix the remaining pieces with the smallest net move count increase.</li>
+        <li><strong>EO (Edge Orientation):</strong> Orient all 12 edges early in the solution to restrict the remaining solution to domino-reduction moves, often enabling significantly shorter blockbuilding and last-layer steps.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records</h3>
+      <p class="mb-3 text-sm leading-relaxed">The FMC single world record is <strong>14 moves</strong> by Sebastiano Tronto (Italy). The mean-of-3 world record is <strong>19.00</strong> by Cale Schoon (USA), meaning three consecutive solutions averaging 19 moves each. FMC is the only WCA event where lower scores are better. Common goals: sub-30 for beginners, sub-25, and sub-22 for advanced competitive FMC solvers.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">How to Use JrTimer for FMC Practice</h3>
+      <p class="mb-3 text-sm leading-relaxed">JrTimer generates official WCA FMC scrambles using the standard 3x3 random-state scramble format. Set a 60-minute countdown and use paper to explore your solution. After the session, enter your solution HTM count as your "time" to track your historical FMC performance and identify improvement trends over multiple sessions.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your FMC Move Count</h3>
+      <ul class="list-disc pl-5 text-sm space-y-1.5">
+        <li>Always explore at least 5?? different starting blocks before committing to a solution path ??first blocks are rarely optimal</li>
+        <li>Apply NISS from the very first block to double your solution search space</li>
+        <li>Learn common insertion patterns for 3-cycles and 4-cycles to efficiently fix skeleton pieces with minimal added moves</li>
+        <li>Study published FMC solutions from competition ??analyzing how top solvers approached the same scramble accelerates your technique development</li>
+        <li>Practice EO recognition until you can identify all 12 edge orientations from any cube orientation in under 5 seconds</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

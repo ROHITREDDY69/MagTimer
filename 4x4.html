@@ -1165,9 +1165,39 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">4x4 Rubik's Cube (Rubik's Revenge) Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">The 4x4x4 cube introduces center blocks and edge pairs without fixed center pieces. Solvers use the Yau method to pair cross edges early.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">4x4 Rubik&#39;s Cube (Rubik&#39;s Revenge) Timer ??WCA Scrambles &amp; Parity Guide</h2>
+      <p class="mb-4 text-sm leading-relaxed">The 4x4x4 Rubik&#39;s Cube, known as Rubik&#39;s Revenge, is the smallest WCA event to introduce parity errors ??situations that appear impossible on a 3x3 but arise due to the even-layered structure of the 4x4. With 24 center pieces, 24 edge pieces, and 8 corner pieces, it represents a significant step in complexity from the 3x3. JrTimer generates fully WCA-compliant 4x4 random-state scrambles for your training.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Understanding 4x4 Parity</h3>
+      <p class="mb-3 text-sm leading-relaxed">Parity is the defining challenge of the 4x4x4. There are two independent types, each occurring approximately 50% of the time:</p>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>OLL Parity:</strong> A single edge appears flipped on the last layer, creating an impossible OLL case that cannot occur on a true 3x3. Fixed with a dedicated OLL parity algorithm (typically 14??0 moves). Occurs in roughly half of all solves.</li>
+        <li><strong>PLL Parity:</strong> Two adjacent or diagonal edges appear swapped in a way that is not solvable with standard PLL algorithms. Requires a specific PLL parity fix before applying the appropriate PLL. Also occurs independently in roughly half of all solves.</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Popular 4x4 Solving Methods</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>Reduction Method:</strong> Solve all 6 center blocks (using commutators), then pair all 12 edge pairs (creating 12 fake "3x3 edges"), then solve the resulting pseudo-3x3 using your regular method. Handle parity if it arises after reduction.</li>
+        <li><strong>Yau Method:</strong> Start by solving the white and yellow cross edges first, then solve all four remaining centers, pair all remaining edges, and finish the 3x3 phase. Yau integrates cross solving into the reduction phase, eliminating redundant moves and is used by many world-class competitors.</li>
+        <li><strong>Hoya Method:</strong> A hybrid starting with two opposite centers and offering efficient ergonomics for center solving. Popular among solvers who find Yau&#39;s F2L integration awkward.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records &amp; Training Goals</h3>
+      <p class="mb-3 text-sm leading-relaxed">The 4x4x4 single world record is <strong>16.92 seconds</strong> by Max Park (USA), and the average world record is <strong>19.79 seconds</strong>, also by Max Park. Common milestones for 4x4 practice are sub-3 minutes (beginner), sub-2 minutes, sub-1:30, sub-1:00, sub-45 seconds, and eventually sub-30 seconds for elite competitors.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">How to Use JrTimer for 4x4 Training</h3>
+      <p class="mb-3 text-sm leading-relaxed">JrTimer displays full WCA 4x4 scrambles and provides a 2D scramble preview, allowing you to plan your center-solving order and cross-edge approach during inspection. Use the session statistics panel to track your Ao5 and Ao12 to measure consistency over extended training sessions.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your 4x4 Times</h3>
+      <ul class="list-disc pl-5 text-sm space-y-1.5">
+        <li>Memorize your OLL and PLL parity algorithms until they&#39;re fully automatic ??don&#39;t let parity recognition or algorithm recall add extra seconds to your solve</li>
+        <li>Practice center solving with minimal face rotations by planning center pairs intuitively</li>
+        <li>Work on edge pairing efficiency: aim to pair edges in under 20 seconds total for sub-50 average</li>
+        <li>Use the Yau method&#39;s cross integration to reduce your total edge pairing count from 12 to 8</li>
+        <li>Practice the 3x3 phase on a 3x3 cube to ensure your CFOP or Roux execution is not the bottleneck</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

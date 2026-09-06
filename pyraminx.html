@@ -1165,9 +1165,36 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">Pyraminx Speedcubing Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">Pyraminx speedcubers inspect the entire puzzle state during the 15-second inspection window using LBL, Oka, or Nutella methods.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">Pyraminx Timer ??Official WCA Scrambles &amp; Speedsolving Guide</h2>
+      <p class="mb-4 text-sm leading-relaxed">The Pyraminx is a tetrahedral (four-sided pyramid) twisty puzzle invented by Uwe Meffert in 1970 and introduced as a WCA official event in 2003. Unlike the Rubik&#39;s Cube family, the Pyraminx has four trivial tips (the small corners) and four non-trivial edge and center pieces. It is one of the fastest-growing WCA events and produces some of the most exciting sub-1 second results in competition. JrTimer generates official WCA Pyraminx scrambles for your training.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Pyraminx Structure &amp; Notation</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Pyraminx has 4 face layers, each identified by a vertex letter (U, L, R, B for the four corners). The tips are trivial ??they do not affect the rest of the puzzle and should always be solved first. The main solving objective is to orient and permute the 6 edge pieces and 4 corner pieces correctly. Moves are denoted as U, L, R, B (clockwise 120簞) and U&#39;, L&#39;, R&#39;, B&#39; (counterclockwise).</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Popular Pyraminx Solving Methods</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>V-First (Bottom-First):</strong> The most common method. Solve one vertex and its three adjacent edges to create a "V" shape, then solve the remaining top layer. Fast and intuitive, used by most sub-3 second solvers.</li>
+        <li><strong>Top-First:</strong> Solve the top layer first, then complete the bottom layer. Some solvers find this more intuitive, especially when planning during inspection.</li>
+        <li><strong>Layer by Layer:</strong> Solve one complete face, then orient and permute the second layer. Beginner-friendly but slower due to additional algorithm dependency.</li>
+        <li><strong>L4E (Last 4 Edges):</strong> An advanced method focusing on solving the four edges of the last layer in a single intuitive step. Used by top competitors to reduce algorithm count while maintaining speed.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records &amp; Competitive Goals</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Pyraminx single world record is <strong>0.72 seconds</strong> by Dominik Gorny (Poland), and the average world record is <strong>1.30 seconds</strong> by Tymon Kolasinski (Poland). The Pyraminx regularly produces sub-1 second results in elite competition due to its relatively low algorithm count. Common milestones: sub-15 seconds (beginner), sub-8 seconds, sub-5 seconds, sub-3 seconds, and sub-2 seconds for competitive-level solving.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your Pyraminx Times</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li>Always solve the tips last ??they&#39;re trivial and solving them first wastes inspection time</li>
+        <li>Use your full 15-second WCA inspection to plan your V or top layer completely before picking up the puzzle</li>
+        <li>Practice recognition speed for all last-layer edge cases until recognition takes under 0.2 seconds</li>
+        <li>Learn all L4E cases to avoid backtracking during the last layer step</li>
+        <li>Use JrTimer&#39;s Ao12 tracking to identify whether your inconsistency comes from planning or execution</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Recommended Pyraminx Hardware</h3>
+      <p class="text-sm leading-relaxed">Top competitors use puzzles such as the MoYu RS Pyraminx M, YJ MGC Pyraminx M, or Cubicle Labs Valk Pyraminx M. A well-adjusted magnetic Pyraminx enables smooth, fast rotation with minimal risk of misalignment during high-speed solves.</p>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

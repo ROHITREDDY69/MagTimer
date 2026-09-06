@@ -1165,9 +1165,35 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">5x5 Rubik's Cube Speedcubing Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">The 5x5x5 features fixed center centers, inner centers, wing edges, and mid-edges. Top 5x5 solvers utilize Yau5 or Free-slice reduction.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">5x5 Rubik&#39;s Cube (Professor&#39;s Cube) Timer ??WCA Official Scrambles</h2>
+      <p class="mb-4 text-sm leading-relaxed">The 5x5x5 Rubik&#39;s Cube, famously known as the Professor&#39;s Cube, is an official WCA speedcubing event that scales up the reduction solving strategy from the 4x4. Unlike the 4x4, the 5x5 is an odd-layered cube with fixed center pieces, meaning OLL parity does not occur ??though edge parity (a single pair of twisted edges) can still appear. JrTimer generates genuine WCA 5x5 random-state scrambles for rigorous training.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">5x5 Solving Methods</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>Reduction Method:</strong> The standard approach. First, solve all 6 centers (each center has 9 stickers on a 5x5). Then, pair all 12 edge trios (each edge consists of 3 pieces on a 5x5). Finally, solve the resulting pseudo-3x3 using your standard method. Edge parity (two edge trios swapped) requires a specific fix algorithm if it arises.</li>
+        <li><strong>Yau5 Method:</strong> Adapted from the 4x4 Yau method for the 5x5. Start with the two cross-adjacent edge trios, solve all four remaining centers, then complete the remaining edge pairing and 3x3 phase. Reduces redundant moves by integrating cross solving into the reduction phase.</li>
+        <li><strong>Hoya for 5x5:</strong> As with the 4x4, the Hoya approach adapts well to the 5x5 with an efficient two-opposite-centers start before completing the remaining four centers.</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Edge Parity on the 5x5</h3>
+      <p class="mb-3 text-sm leading-relaxed">Unlike the 4x4, the 5x5 does not have OLL parity. However, it can develop edge parity: a state where exactly two edge trios are swapped in a way that is unsolvable without a dedicated parity algorithm. This parity fix is straightforward to learn and takes approximately 8??2 moves to resolve.</p>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records &amp; Competitive Goals</h3>
+      <p class="mb-3 text-sm leading-relaxed">The 5x5x5 single world record is <strong>32.33 seconds</strong> by Max Park (USA) and the average world record is <strong>36.39 seconds</strong>, also by Max Park. Max Park holds world records across multiple big cube events, making him one of the most dominant big cube solvers in WCA history. For most competitive solvers, sub-3 minutes is a beginner goal, progressing through sub-2 minutes, sub-1:30, and eventually sub-1 minute for advanced competitors.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your 5x5 Times</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li>Plan your center solving order before starting ??identify which centers can be solved with the fewest wide-move rotations</li>
+        <li>Practice pairing edge trios efficiently: aim to pair each trio in under 5 seconds to hit sub-1 minute averages</li>
+        <li>Memorize the edge parity algorithm so it takes under 3 seconds to execute when it occurs</li>
+        <li>Use JrTimer&#39;s Ao5 and Ao12 to track your consistency, which is more valuable than chasing lucky singles</li>
+        <li>Drill your 3x3 stage separately to ensure the pseudo-3x3 phase is not slowing down your overall time</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Recommended Hardware</h3>
+      <p class="text-sm leading-relaxed">Top 5x5 competitors use magnetic puzzles such as the MoYu EQY 5x5 M, YJ MGC 5x5 M, or GAN 460 M. A smooth-turning, well-tensioned 5x5 dramatically reduces the chance of lockups during fast center and edge solving.</p>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

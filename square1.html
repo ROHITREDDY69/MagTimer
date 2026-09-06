@@ -1165,9 +1165,35 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">Square-1 (SQ-1) Speedcubing Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">Square-1 is a shape-shifting puzzle governed by top/bottom slice angles and vertical slice flips denoted as <code>(u, d) /</code>.</p>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">Square-1 Timer ??Official WCA Scrambles &amp; Speedsolving Guide</h2>
+      <p class="mb-4 text-sm leading-relaxed">The Square-1 is one of the most unique and mechanically complex WCA official events. Unlike other cubic puzzles, the Square-1 can change its shape entirely during a solve, transforming from a cube into a scalloped or kite-shaped form. This shape-shifting nature makes it fundamentally different from the Rubik&#39;s Cube family and requires specialized solving techniques. JrTimer generates official WCA Square-1 random-state scrambles for your training.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Square-1 Structure &amp; Mechanics</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Square-1 consists of three layers: the top layer (containing 8 pieces), the bottom layer (8 pieces), and a fixed equator layer with a single divided piece. The top and bottom layers can rotate freely, while a vertical slice turn flips the equator. Due to the alternating large corner and small edge pieces, not all move sequences are available in non-cubic shapes ??this adds a layer of complexity absent from other WCA events.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Square-1 Solving Methods</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>CSP (Cube Shape ??Square Shape):</strong> The universal first step. Restore the puzzle to cubic shape by correctly distributing the 8 corner pieces across both top and bottom layers in a pattern that allows a standard layer-based approach. CSP is considered the key skill that separates fast and slow Square-1 solvers.</li>
+        <li><strong>Vandenbergh-Harris Method:</strong> After cube shaping, solve both layers with CO (corner orientation) and EO (edge orientation), then CP (corner permutation) and EP (edge permutation). A well-structured two-look last-layer approach commonly used for sub-20 second averages.</li>
+        <li><strong>Lin Method:</strong> An advanced method where cube shaping and layer solving happen simultaneously, reducing total move count. Requires significant intuition development.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">World Records</h3>
+      <p class="mb-3 text-sm leading-relaxed">The Square-1 single world record is <strong>3.40 seconds</strong> by Jackey Zheng (USA), and the average world record is <strong>4.74 seconds</strong>, also held by Jackey Zheng. Square-1 records have fallen dramatically in recent years as CSP and algorithm recognition speed improve among top competitors. Common milestones: sub-1 minute (beginner), sub-30 seconds, sub-15 seconds, and sub-8 seconds for advanced competitive solving.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Tips to Improve Your Square-1 Times</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li>Master efficient cube shaping from all starting positions ??slow or inefficient CSP is the biggest bottleneck for most Square-1 solvers</li>
+        <li>Learn all CO and EO cases for two-look solving before attempting to advance to single-look approaches</li>
+        <li>Practice CP and EP recognition and execution until they&#39;re automatic ??most cases take under 2 seconds for advanced solvers</li>
+        <li>Film your solves to check whether you&#39;re losing time during shape recognition, CSP execution, or algorithm recall</li>
+        <li>Use JrTimer&#39;s session tracking to monitor your Ao5 and Ao12 progress over multiple Square-1 practice sessions</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Recommended Hardware</h3>
+      <p class="text-sm leading-relaxed">Top Square-1 competitors often use the MoYu SQ1 Magnetic, YJ MGC Square-1 M, or the M-Cube Volt Square-1. Square-1 hardware matters significantly ??a well-tuned puzzle prevents slice-lock during non-cubic shape solving, which is critical for consistent fast solves.</p>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">

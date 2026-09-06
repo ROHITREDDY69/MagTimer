@@ -1165,15 +1165,35 @@ function copyScramble(e) {
 
 <!-- SEO: Visible semantic content for search engines (sr-only = screen-reader accessible, not penalized by Google) -->
         <section class="max-w-7xl mx-auto p-6 my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
-            <h2 class="text-2xl font-bold mb-4 text-primary">2x2 Rubik's Cube (Pocket Cube) Speedcubing Guide</h2>
-            <p class="mb-4 text-sm leading-relaxed">The 2x2x2 Rubik's Cube consists of 8 corner pieces. Achieving sub-2 or sub-3 second average times requires advanced algorithm sets and efficient 15-second inspection planning.</p>
-            <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Popular 2x2 Solving Methods</h3>
-            <ul class="list-disc pl-5 mb-4 text-sm space-y-1">
-                <li><strong>LBL (Layer by Layer):</strong> Solves the first layer face down, then OLL and PLL for the top layer.</li>
-                <li><strong>Ortega Method:</strong> Solves any bottom face, OLL for top face, then permutes both layers simultaneously (PBL).</li>
-                <li><strong>EG Method:</strong> Advanced method solving the entire cube in 2 steps.</li>
-            </ul>
-        </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl font-bold mb-4 text-primary">2x2 Rubik&#39;s Cube (Pocket Cube) Timer ??Official WCA Scrambles</h2>
+      <p class="mb-4 text-sm leading-relaxed">The 2x2x2 Rubik&#39;s Cube, popularly known as the Pocket Cube, consists entirely of 8 corner pieces with no fixed centers or edge pieces. Despite its small size, achieving fast competitive times demands mastery of advanced algorithm sets and precise inspection planning. JrTimer generates official WCA random-state 2x2 scrambles for authentic competition-level training.</p>
+      <p class="mb-4 text-sm leading-relaxed">The 2x2 is an official WCA event where competitors record an average of 5 solves (dropping the best and worst). The current single world record is <strong>0.43 seconds</strong> by Teodor Zajder (Poland), and the official average world record is <strong>1.22 seconds</strong> by Matty Farrow (Australia). Common milestones are sub-10 (beginner), sub-5, sub-3, and sub-2 seconds.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Popular 2x2 Solving Methods</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li><strong>LBL (Layer by Layer):</strong> Solve the bottom layer, then apply OLL and PLL for the top. Easy to learn but too slow for competitive use beyond beginner level.</li>
+        <li><strong>Ortega Method:</strong> The most common intermediate method. Solve any bottom face (no corner permutation needed), apply OLL for the top face, then use PBL (Permutation of Both Layers) to finish. Only about 15 algorithms required; ideal for sub-5 second solvers.</li>
+        <li><strong>CLL (Corners of the Last Layer):</strong> Solve the bottom layer correctly, then solve all last-layer corners simultaneously in a single algorithm. 42 CLL cases to learn; enables consistent sub-4 second averages when combined with fast first-layer solving.</li>
+        <li><strong>EG Method (EG-0, EG-1, EG-2):</strong> An advanced two-step method that solves both layers simultaneously after building a face. Requires learning over 120 algorithms across three subsets, but is used by the fastest 2x2 solvers in the world.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">How to Use JrTimer for 2x2 Practice</h3>
+      <p class="mb-3 text-sm leading-relaxed">JrTimer&#39;s 2x2 timer provides WCA-standard random-state scrambles applied to your 2x2 puzzle. Use the <strong>2D scramble preview</strong> to visualize the scrambled state and plan your first-face or bottom-layer during WCA inspection time. The session statistics panel tracks your single, Ao5, Ao12, and personal bests automatically.</p>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Training Tips for the 2x2</h3>
+      <ul class="list-disc pl-5 mb-4 text-sm space-y-1.5">
+        <li>Use inspection to pre-plan your entire bottom face and identify your OLL case before touching the cube</li>
+        <li>Master all Ortega PBL cases before moving to CLL ??consistency at the intermediate level beats algorithm overload</li>
+        <li>Practice PBL and CLL recognition flashcards to reduce recognition time below 0.3 seconds</li>
+        <li>Focus on smooth turning and one-handed execution for sub-2 solving</li>
+        <li>Track your Ao12 rather than single times ??consistency is the key differentiator in 2x2 competition</li>
+      </ul>
+      <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Recommended 2x2 Hardware</h3>
+      <p class="text-sm leading-relaxed">Top competitors use magnetic 2x2 puzzles such as the YJ MGC 2x2 Elite M, MoYu RS2 M V2, or GAN 251 M Leap. A well-tensioned and lubricated magnetic cube dramatically improves consistency and reduces lockups, allowing you to focus on algorithm execution rather than turning mechanics.</p>
+    </div>
+  </div>
+</section>
 <!-- SEO & Multi-Page Footer -->
 <footer class="bg-slate-900 text-slate-300 py-10 px-4 border-t border-slate-800 text-sm flex-none">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
