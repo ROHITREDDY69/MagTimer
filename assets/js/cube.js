@@ -1,5 +1,5 @@
 /**
- * JrTimer 3x3 Cube Logic & Visualization
+ * MagTimer 3x3 Cube Logic & Visualization
  * Handles state simulation for scramble preview
  */
 

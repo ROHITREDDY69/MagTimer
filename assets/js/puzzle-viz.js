@@ -1,5 +1,5 @@
 /**
- * JrTimer Puzzle Visualization
+ * MagTimer Puzzle Visualization
  * Supports all WCA puzzle types with appropriate visualizations
  */
 

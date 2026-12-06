@@ -1,5 +1,5 @@
 /*
-Theme Name: JrTimer
+Theme Name: MagTimer
 Description: Professional Rubik's Cube Timer with Premium Visuals
 Version: 2.0.2
 */
@@ -1013,7 +1013,7 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* Toast Notifications for PB and Actions */
-.jrtimer-toast {
+.MagTimer-toast {
     position: fixed;
     bottom: 24px;
     right: 24px;
@@ -1033,14 +1033,14 @@ input, textarea, [contenteditable="true"] {
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
 }
 
-.jrtimer-toast.show {
+.MagTimer-toast.show {
     transform: translateY(0);
     opacity: 1;
 }
 
-.jrtimer-toast.pb-toast {
+.MagTimer-toast.pb-toast {
     background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
     border: 1px solid #6366f1;
     color: #fbbf24;
     box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
-}
+}

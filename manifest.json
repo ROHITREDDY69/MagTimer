@@ -1,6 +1,6 @@
 {
-    "name": "JrTimer — Professional Speedcubing Timer",
-    "short_name": "JrTimer",
+    "name": "MagTimer — Professional Speedcubing Timer",
+    "short_name": "MagTimer",
     "description": "Free online speedcubing timer with WCA-compliant scrambles, millisecond-precision timing, real-time 3D cube state visualization, session statistics, voice inspection alerts, and 7-language support. Works offline as a PWA.",
     "start_url": "/",
     "scope": "/",
@@ -63,7 +63,7 @@
             "sizes": "1280x800",
             "type": "image/png",
             "form_factor": "wide",
-            "label": "JrTimer desktop interface — speedcubing timer with 3D visualization and session list"
+            "label": "MagTimer desktop interface — speedcubing timer with 3D visualization and session list"
         }
     ],
     "related_applications": [],

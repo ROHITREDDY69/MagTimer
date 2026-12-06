@@ -1,5 +1,5 @@
 /**
- * JrTimer Settings Logic with Background Themes
+ * MagTimer Settings Logic with Background Themes
  */
 window.toggleMobileNav = function () {
     const nav = document.getElementById('mobile-nav');
@@ -55,7 +55,7 @@ window.applyTheme = function (theme) {
 // Uses multiple strategies to ensure body exists
 (function applyThemeOnLoad() {
     function doApply() {
-        const settings = JSON.parse(localStorage.getItem('jrtimer_settings') || '{}');
+        const settings = JSON.parse(localStorage.getItem('MagTimer_settings') || '{}');
         if (settings.theme) window.applyTheme(settings.theme);
 
         // Default to sakura if not set
@@ -84,7 +84,7 @@ function initSettings() {
     const bgThemeInputs = document.querySelectorAll('input[name="bgTheme"]');
 
     // Load Settings
-    const settings = JSON.parse(localStorage.getItem('jrtimer_settings') || '{"language": "en", "theme": "light", "bgTheme": "sakura", "holdDelay": 300, "inspection": true, "wcaVoice": true, "resultVoice": true, "hideRunning": false, "stackmatEnabled": false}');
+    const settings = JSON.parse(localStorage.getItem('MagTimer_settings') || '{"language": "en", "theme": "light", "bgTheme": "sakura", "holdDelay": 300, "inspection": true, "wcaVoice": true, "resultVoice": true, "hideRunning": false, "stackmatEnabled": false}');
 
     // One-time migration: force-enable inspection/voice for all existing users
     // whose old localStorage had these wrongly defaulted to false.
@@ -93,7 +93,7 @@ function initSettings() {
         settings.wcaVoice        = true;
         settings.resultVoice     = true;
         settings.settingsVersion = 1;
-        localStorage.setItem('jrtimer_settings', JSON.stringify(settings));
+        localStorage.setItem('MagTimer_settings', JSON.stringify(settings));
     }
 
     // Theme Mode Logic
@@ -207,7 +207,7 @@ function initSettings() {
 
     function updateSetting(key, value) {
         settings[key] = value;
-        localStorage.setItem('jrtimer_settings', JSON.stringify(settings));
+        localStorage.setItem('MagTimer_settings', JSON.stringify(settings));
         window.dispatchEvent(new Event('settingsUpdated'));
     }
 
@@ -222,8 +222,8 @@ function initSettings() {
                 if (window.JrDB) {
                     await window.JrDB.clearAll();
                 } else {
-                    localStorage.removeItem('jrtimer_solves');
-                    localStorage.removeItem('jrtimer_db_migrated');
+                    localStorage.removeItem('MagTimer_solves');
+                    localStorage.removeItem('MagTimer_db_migrated');
                 }
                 alert(window.getI18n ? window.getI18n('data_cleared') : "All data cleared");
                 location.reload();

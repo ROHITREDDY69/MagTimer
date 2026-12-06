@@ -1,11 +1,11 @@
-# ⏱️ JrTimer 
+# ⏱️ MagTimer 
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 A professional, lightning-fast Rubik's Cube and speedcubing timer built for the modern web. Practice your solves with official WCA scrambles, track your session statistics, and visualize cube states in real-time 3D.
 
-> **Live Demo:** [https://jrtimer.jrcompany.uk/](https://jrtimer.jrcompany.uk/)
+> **Live Demo:** [https://MagTimer.jrcompany.uk/](https://MagTimer.jrcompany.uk/)
 
 ---
 
@@ -24,7 +24,7 @@ A professional, lightning-fast Rubik's Cube and speedcubing timer built for the 
 
 ## 🚀 Deployment
 
-JrTimer is a **purely static front-end application** (HTML/CSS/JS). There is no backend server required, making it incredibly easy and free to host.
+MagTimer is a **purely static front-end application** (HTML/CSS/JS). There is no backend server required, making it incredibly easy and free to host.
 
 ### Quick Deploy
 
@@ -37,7 +37,7 @@ You can deploy this project instantly to any static hosting service:
 ### Manual Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/JrTimer.git
+   git clone https://github.com/yourusername/MagTimer.git
    ```
 2. Serve the directory locally using any static server:
    ```bash

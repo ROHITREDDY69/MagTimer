@@ -1,6 +1,6 @@
-# Contributing to JrTimer
+# Contributing to MagTimer
 
-First off, thank you for considering contributing to JrTimer! It's people like you that make JrTimer such a great tool for the speedcubing community.
+First off, thank you for considering contributing to MagTimer! It's people like you that make MagTimer such a great tool for the speedcubing community.
 
 ## How to Contribute
 
@@ -24,8 +24,8 @@ Have an idea for a new feature? We'd love to hear it!
 5. Issue a Pull Request with a clear description of the changes.
 
 ## Development Setup
-JrTimer is a pure static site. You don't need Node.js, npm, or a build step to start contributing. 
+MagTimer is a pure static site. You don't need Node.js, npm, or a build step to start contributing. 
 Just open `index.html` in your browser or use a simple static server like VS Code's Live Server extension.
 
 ## License Reminder
-By contributing to JrTimer, you agree that your contributions will be licensed under the AGPLv3 License.
+By contributing to MagTimer, you agree that your contributions will be licensed under the AGPLv3 License.

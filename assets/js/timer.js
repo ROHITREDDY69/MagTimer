@@ -1,5 +1,5 @@
 /**
- * JrTimer Core Mechanic — v2.5.0 Modernized Edition
+ * MagTimer Core Mechanic — v2.5.0 Modernized Edition
  * High-precision performance timing engine with millisecond accuracy.
  */
 class Timer {
@@ -118,5 +118,5 @@ class Timer {
     }
 }
 
-window.JrTimer = Timer;
+window.MagTimer = Timer;
 

@@ -1,5 +1,5 @@
 /**
- * JrTimer Scramble Generator
+ * MagTimer Scramble Generator
  * Supports all WCA Events with official notation standards
  */
 const Scramble = {

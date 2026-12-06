@@ -1,11 +1,11 @@
 /**
- * JrTimer App Logic — v2.1.0
+ * MagTimer App Logic — v2.1.0
  * Security hardened (XSS prevention), performance optimized (100k+ solves via IndexedDB),
  * and all known bugs fixed.
  */
  
 console.log(
-    "%c JrTimer %c\\n\\nThis project is open-source under the AGPLv3 License.\\nIf you modify this software and provide access to it over a network,\\nyou MUST offer the complete source code of your modified version under the AGPLv3 license.\\n\\nOriginal Project: https://jrtimer.jrcompany.uk/",
+    "%c MagTimer %c\\n\\nThis project is open-source under the AGPLv3 License.\\nIf you modify this software and provide access to it over a network,\\nyou MUST offer the complete source code of your modified version under the AGPLv3 license.\\n\\nOriginal Project: https://MagTimer.jrcompany.uk/",
     "color: white; background: #137fec; font-size: 24px; padding: 4px 12px; border-radius: 8px; font-weight: bold;",
     "color: inherit; font-size: 14px;"
 );
@@ -59,7 +59,7 @@ async function initApp() {
     // ─── Settings ─────────────────────────────────────────────────────────────
     let settings = {};
     try {
-        settings = JSON.parse(localStorage.getItem('jrtimer_settings') || '{}');
+        settings = JSON.parse(localStorage.getItem('MagTimer_settings') || '{}');
     } catch { settings = {}; }
     settings = {
         theme:            'light',
@@ -80,7 +80,7 @@ async function initApp() {
         settings.wcaVoice     = true;
         settings.resultVoice  = true;
         settings.settingsVersion = 1;
-        try { localStorage.setItem('jrtimer_settings', JSON.stringify(settings)); } catch {}
+        try { localStorage.setItem('MagTimer_settings', JSON.stringify(settings)); } catch {}
     }
 
     applyTheme(settings.theme);
@@ -105,7 +105,7 @@ async function initApp() {
         if (window.setLanguage) {
             window.setLanguage(lang);
         } else {
-            localStorage.setItem('jrtimer_settings', JSON.stringify(settings));
+            localStorage.setItem('MagTimer_settings', JSON.stringify(settings));
             if (window.applyLanguage) window.applyLanguage(lang);
         }
         if (typeof renderSolvesList === 'function') renderSolvesList();
@@ -115,7 +115,7 @@ async function initApp() {
     updateUILanguage();
 
     window.addEventListener('settingsUpdated', () => {
-        try { settings = { ...settings, ...JSON.parse(localStorage.getItem('jrtimer_settings') || '{}') }; } catch {}
+        try { settings = { ...settings, ...JSON.parse(localStorage.getItem('MagTimer_settings') || '{}') }; } catch {}
         if (timer) timer.hideRunning = !!settings.hideRunning;
         updateManualInputState();
         applyScrambleSize();
@@ -139,10 +139,10 @@ async function initApp() {
     // This is enough for Ao5 / Ao12 / Ao100 and the sidebar (shows 50).
     // Full history lives in IndexedDB.
     let solves = window.JrDB ? await window.JrDB.getRecentSolves(200) : [];
-    window.jrtimer_solves_live = solves;
+    window.MagTimer_solves_live = solves;
 
     // ─── Timer ────────────────────────────────────────────────────────────────
-    const timer = new window.JrTimer(timerDisplay, decimalDisplay);
+    const timer = new window.MagTimer(timerDisplay, decimalDisplay);
     if (settings.hideRunning) timer.hideRunning = true;
 
     // ─── Puzzle Visualizer & Event Setup ─────────────────────────────────────
@@ -291,11 +291,11 @@ async function initApp() {
 
     // Toast notification manager
     function showToast(message, isPB = false) {
-        let toast = document.getElementById('jrtimer-toast-el');
+        let toast = document.getElementById('MagTimer-toast-el');
         if (!toast) {
             toast = document.createElement('div');
-            toast.id = 'jrtimer-toast-el';
-            toast.className = 'jrtimer-toast';
+            toast.id = 'MagTimer-toast-el';
+            toast.className = 'MagTimer-toast';
             document.body.appendChild(toast);
         }
         toast.innerHTML = isPB
@@ -846,29 +846,29 @@ async function initApp() {
             }
         } catch (err) {
             // IndexedDB failed — fallback to localStorage so the solve is never lost
-            console.warn('[JrTimer] IDB error, using localStorage fallback:', err);
+            console.warn('[MagTimer] IDB error, using localStorage fallback:', err);
             try {
-                const existing = JSON.parse(localStorage.getItem('jrtimer_solves') || '[]');
+                const existing = JSON.parse(localStorage.getItem('MagTimer_solves') || '[]');
                 if (!Array.isArray(existing)) throw new Error('bad data');
                 existing.unshift(solve);
-                localStorage.setItem('jrtimer_solves', JSON.stringify(existing));
+                localStorage.setItem('MagTimer_solves', JSON.stringify(existing));
                 solves = existing.slice(0, 200);
             } catch (lsErr) {
-                console.error('[JrTimer] localStorage fallback also failed:', lsErr);
+                console.error('[MagTimer] localStorage fallback also failed:', lsErr);
                 solves.unshift(solve);
             }
         }
-        window.jrtimer_solves_live = solves;
+        window.MagTimer_solves_live = solves;
 
         // PB Check
         const effectiveTime = solve.penalty === 'DNF' ? Infinity : (solve.penalty === '+2' ? solve.time + 2 : solve.time);
         if (effectiveTime < prevBest && effectiveTime !== Infinity) {
             playPBFanfareSound();
-            const formattedPB = window.JrTimer ? window.JrTimer.formatTime(effectiveTime) : effectiveTime.toFixed(2);
+            const formattedPB = window.MagTimer ? window.MagTimer.formatTime(effectiveTime) : effectiveTime.toFixed(2);
             showToast((getI18n('new_pb') || '🎉 NEW PERSONAL BEST!') + ` ${formattedPB}`, true);
         }
 
-        try { await updateUI(); } catch (uiErr) { console.error('[JrTimer] updateUI error:', uiErr); }
+        try { await updateUI(); } catch (uiErr) { console.error('[MagTimer] updateUI error:', uiErr); }
         window.dispatchEvent(new Event('solvesUpdated'));
         newScramble();
     }
@@ -1091,11 +1091,11 @@ async function initApp() {
             await window.JrDB.updateSolveById(s.id, { penalty: newPenalty });
         } else {
             s.penalty = newPenalty;
-            try { localStorage.setItem('jrtimer_solves', JSON.stringify(solves)); } catch {}
+            try { localStorage.setItem('MagTimer_solves', JSON.stringify(solves)); } catch {}
         }
         // Refresh in-memory cache
         if (window.JrDB) solves = await window.JrDB.getRecentSolves(200);
-        window.jrtimer_solves_live = solves;
+        window.MagTimer_solves_live = solves;
         await updateUI();
         window.dispatchEvent(new Event('solvesUpdated'));
         // Transition to idle so timer-area touchend doesn't misfire
@@ -1110,10 +1110,10 @@ async function initApp() {
             await window.JrDB.updateSolveById(s.id, { penalty: newPenalty });
         } else {
             s.penalty = newPenalty;
-            try { localStorage.setItem('jrtimer_solves', JSON.stringify(solves)); } catch {}
+            try { localStorage.setItem('MagTimer_solves', JSON.stringify(solves)); } catch {}
         }
         if (window.JrDB) solves = await window.JrDB.getRecentSolves(200);
-        window.jrtimer_solves_live = solves;
+        window.MagTimer_solves_live = solves;
         await updateUI();
         window.dispatchEvent(new Event('solvesUpdated'));
         if (state === 'stopped') { state = 'idle'; newScramble(); inspectionPenalty = 0; }
@@ -1126,10 +1126,10 @@ async function initApp() {
             await window.JrDB.deleteSolveById(s.id);
         } else {
             solves.shift();
-            try { localStorage.setItem('jrtimer_solves', JSON.stringify(solves)); } catch {}
+            try { localStorage.setItem('MagTimer_solves', JSON.stringify(solves)); } catch {}
         }
         if (window.JrDB) solves = await window.JrDB.getRecentSolves(200);
-        window.jrtimer_solves_live = solves;
+        window.MagTimer_solves_live = solves;
         await updateUI();
         window.dispatchEvent(new Event('solvesUpdated'));
         // After deleting, go to idle so user can start fresh
@@ -1152,7 +1152,7 @@ async function initApp() {
     // ─── Listen for external solve updates (e.g. analytics delete/edit) ───────
     window.addEventListener('solvesUpdated', async () => {
         solves = await window.JrDB.getRecentSolves(200);
-        window.jrtimer_solves_live = solves;
+        window.MagTimer_solves_live = solves;
         await updateUI();
     });
 
@@ -1314,7 +1314,7 @@ async function initApp() {
     if (stackmatEnabledToggle) {
         stackmatEnabledToggle.addEventListener('change', (e) => {
             settings.stackmatEnabled = e.target.checked;
-            localStorage.setItem('jrtimer_settings', JSON.stringify(settings));
+            localStorage.setItem('MagTimer_settings', JSON.stringify(settings));
             if (settings.stackmatEnabled) {
                 initStackmat();
             }
@@ -1348,7 +1348,7 @@ async function initApp() {
     window.addEventListener('settingsUpdated', () => {
         // Sync stackmat toggle with settings change
         try {
-            const newSettings = JSON.parse(localStorage.getItem('jrtimer_settings') || '{}');
+            const newSettings = JSON.parse(localStorage.getItem('MagTimer_settings') || '{}');
             settings.stackmatEnabled = !!newSettings.stackmatEnabled;
         } catch {}
         if (settings.stackmatEnabled) {
@@ -1370,7 +1370,7 @@ async function initApp() {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(allSolves, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `jrtimer_solves_${new Date().toISOString().slice(0, 10)}.json`);
+            downloadAnchor.setAttribute("download", `MagTimer_solves_${new Date().toISOString().slice(0, 10)}.json`);
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
@@ -1398,7 +1398,7 @@ async function initApp() {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `jrtimer_solves_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = `MagTimer_solves_${new Date().toISOString().slice(0, 10)}.csv`;
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -1428,7 +1428,7 @@ async function initApp() {
                 }
             }
             solves = window.JrDB ? await window.JrDB.getRecentSolves(200) : [];
-            window.jrtimer_solves_live = solves;
+            window.MagTimer_solves_live = solves;
             await updateUI();
             showToast(`Successfully imported ${addedCount} solves!`);
         } catch (e) {

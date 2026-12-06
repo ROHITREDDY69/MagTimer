@@ -1,5 +1,5 @@
 /**
- * JrTimer — Stackmat Competition Timer Decoder
+ * MagTimer — Stackmat Competition Timer Decoder
  * ────────────────────────────────────────────────────────────────────────────
  * Decodes WCA Stackmat Gen 3/4/5 competition timer signals via Web Audio API.
  *

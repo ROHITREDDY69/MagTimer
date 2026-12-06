@@ -1,5 +1,5 @@
 /**
- * JrTimer Analytics Logic — v2.1.0
+ * MagTimer Analytics Logic — v2.1.0
  * Fixes:
  *   - Bug 4: removed duplicate formatTime / isBest function definitions
  *   - Bug 6: fixed edit-modal ID mismatches (edit-cancel → close, penalty-none-btn → edit-penalty-none, etc.)
@@ -40,7 +40,7 @@ async function initAnalytics() {
     let totalCount = 0;
     try {
         totalCount = window.JrDB ? await window.JrDB.getCount()
-                                 : JSON.parse(localStorage.getItem('jrtimer_solves') || '[]').length;
+                                 : JSON.parse(localStorage.getItem('MagTimer_solves') || '[]').length;
     } catch { totalCount = 0; }
 
     if (totalCount === 0) {
@@ -57,16 +57,16 @@ async function initAnalytics() {
     // Show loading for stats (may be slow with 100k+ rows)
     showStatsLoading(true);
 
-    // Always read fresh from JrDB — don't rely on jrtimer_solves_live which may be
+    // Always read fresh from JrDB — don't rely on MagTimer_solves_live which may be
     // empty if app.js async init hasn't finished yet (race condition on first open).
     let recent = [];
     if (window.JrDB) {
         recent = await window.JrDB.getRecentSolves(200);
     } else {
-        try { recent = JSON.parse(localStorage.getItem('jrtimer_solves') || '[]'); } catch {}
+        try { recent = JSON.parse(localStorage.getItem('MagTimer_solves') || '[]'); } catch {}
     }
     // Also keep the live cache updated for subsequent calls
-    if (recent.length) window.jrtimer_solves_live = recent;
+    if (recent.length) window.MagTimer_solves_live = recent;
 
     renderStats(recent, totalCount);
     renderCharts(recent);
@@ -228,7 +228,7 @@ async function renderTable(page) {
                 window.JrDB.getCount()
             ]);
         } else {
-            const all = JSON.parse(localStorage.getItem('jrtimer_solves') || '[]');
+            const all = JSON.parse(localStorage.getItem('MagTimer_solves') || '[]');
             totalCount = all.length;
             pageSolves = all.slice(page * PAGE_SIZE, (page+1) * PAGE_SIZE);
         }

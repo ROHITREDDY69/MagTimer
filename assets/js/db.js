@@ -1,5 +1,5 @@
 /**
- * JrTimer — Storage Layer (db.js) v3
+ * MagTimer — Storage Layer (db.js) v3
  *
  * Strategy: localStorage as primary storage (simple, synchronous, always works).
  * IndexedDB is used as overflow when localStorage approaches quota (>4MB).
@@ -11,8 +11,8 @@
 const JrDB = (() => {
     'use strict';
 
-    const LS_KEY     = 'jrtimer_solves';
-    const DB_NAME    = 'jrtimer_db';
+    const LS_KEY     = 'MagTimer_solves';
+    const DB_NAME    = 'MagTimer_db';
     const DB_VERSION = 1;
     const STORE      = 'solves';
     const LS_LIMIT   = 4 * 1024 * 1024; // 4 MB — switch to IDB above this
@@ -248,10 +248,10 @@ const JrDB = (() => {
     async function migrateToIDB() {
         const db = await openIDB();
         if (!db) return;
-        if (localStorage.getItem('jrtimer_db_migrated')) return;
+        if (localStorage.getItem('MagTimer_db_migrated')) return;
         const lsData = lsRead();
         if (lsData.length === 0) {
-            localStorage.setItem('jrtimer_db_migrated', '1');
+            localStorage.setItem('MagTimer_db_migrated', '1');
             return;
         }
         // Write all LS records to IDB (oldest first so IDs increase chronologically)
@@ -263,7 +263,7 @@ const JrDB = (() => {
                 if (v) { delete v.id; store.add(v); }
             }
             await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
-            localStorage.setItem('jrtimer_db_migrated', '1');
+            localStorage.setItem('MagTimer_db_migrated', '1');
             console.log(`[JrDB] Migrated ${lsData.length} solves to IDB.`);
         } catch (e) {
             console.warn('[JrDB] Migration failed:', e);
@@ -358,7 +358,7 @@ const JrDB = (() => {
 
     async function clearAll() {
         localStorage.removeItem(LS_KEY);
-        localStorage.removeItem('jrtimer_db_migrated');
+        localStorage.removeItem('MagTimer_db_migrated');
         _useIDB = false;
         try { await idbClear(); } catch {}
     }
