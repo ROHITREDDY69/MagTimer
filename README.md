@@ -5,7 +5,7 @@
 
 A professional, lightning-fast Rubik's Cube and speedcubing timer built for the modern web. Practice your solves with official WCA scrambles, track your session statistics, and visualize cube states in real-time 3D.
 
-> **Live Demo:** [https://MagTimer.jrcompany.uk/](https://MagTimer.jrcompany.uk/)
+> **Live Demo:** [https://magtimer.rioshin.org/](https://magtimer.rioshin.org/)
 
 ---
 
