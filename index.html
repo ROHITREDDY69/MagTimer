@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<!-- JrTimer Static Site — Pure front-end, no server-side code, safe to deploy on Cloudflare Pages -->
+<!-- MagTimer Static Site — Pure front-end, no server-side code, safe to deploy on Cloudflare Pages -->
 <html lang="en" class="light">
 <head>
 
@@ -19,16 +19,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ═══════════════════════════════════════════════ -->
-    <!-- 🔍 SEO & GEO Meta — JrTimer 2026              -->
+    <!-- 🔍 SEO & GEO Meta — MagTimer 2026              -->
     <!-- ═══════════════════════════════════════════════ -->
-    <title>JrTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer</title>
+    <title>MagTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer</title>
 
     <!-- Core Meta -->
     <meta name="description" content="A professional Rubik&#39;s Cube &amp; speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.">
-    <meta name="keywords" content="rubik&#39;s cube timer, speedcubing timer, rubiks cube timer, online cube timer, wca scrambles, stackmat timer online, speedcube timer, twisty puzzle timer, Ao5 statistics, 3D scramble preview, PWA cube timer, JrTimer, 魔方計時器, スピードキューブ, ルービックキューブ タイマー, 루빅스큐브 타이머">
-    <meta name="author" content="JrTimer">
+    <meta name="keywords" content="rubik&#39;s cube timer, speedcubing timer, rubiks cube timer, online cube timer, wca scrambles, stackmat timer online, speedcube timer, twisty puzzle timer, Ao5 statistics, 3D scramble preview, PWA cube timer, MagTimer, 魔方計時器, スピードキューブ, ルービックキューブ タイマー, 루빅스큐브 타이머">
+    <meta name="author" content="MagTimer">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="application-name" content="JrTimer">
+    <meta name="application-name" content="MagTimer">
     <!-- Content-Security-Policy: prevents XSS even if an attacker modifies localStorage -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://analytics.google.com; connect-src 'self' https://cdn.jsdelivr.net https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;">
     <meta name="generator" content="">
@@ -36,7 +36,7 @@
     <meta name="color-scheme" content="light dark">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://jrtimer.jrcompany.uk/">
+    <link rel="canonical" href="https://magtimer.rioshin.org/">
 
     <!-- Preconnect & DNS Prefetch (Performance) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -52,7 +52,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="JrTimer">
+    <meta name="apple-mobile-web-app-title" content="MagTimer">
     <meta name="format-detection" content="telephone=no">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="assets/images/icon-512.png">
@@ -61,20 +61,20 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JrTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer">
+    <meta property="og:title" content="MagTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer">
     <meta property="og:description" content="A professional Rubik&#39;s Cube &amp; speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.">
-    <meta property="og:url" content="https://jrtimer.jrcompany.uk/">
-    <meta property="og:site_name" content="JrTimer">
-    <meta property="og:image:alt" content="JrTimer speedcubing timer with 3D cube visualization and session analytics">
+    <meta property="og:url" content="https://magtimer.rioshin.org/">
+    <meta property="og:site_name" content="MagTimer">
+    <meta property="og:image:alt" content="MagTimer speedcubing timer with 3D cube visualization and session analytics">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="zh_TW">
     <meta property="og:locale:alternate" content="ja_JP">
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JrTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer">
+    <meta name="twitter:title" content="MagTimer — Professional Rubik&#39;s Cube &amp; Speedcubing Timer">
     <meta name="twitter:description" content="A professional Rubik&#39;s Cube &amp; speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.">
-    <meta name="twitter:image:alt" content="JrTimer speedcubing timer with 3D cube visualization">
+    <meta name="twitter:image:alt" content="MagTimer speedcubing timer with 3D cube visualization">
 
     <!-- Geo Tags -->
     <!--
@@ -92,10 +92,10 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "JrTimer",
-      "alternateName": ["JR Timer", "Rubiks Cube Timer", "Speedcubing Timer", "魔方計時器"],
+      "name": "MagTimer",
+      "alternateName": ["MagTimer", "Rubiks Cube Timer", "Speedcubing Timer", "魔方計時器"],
       "description": "A professional Rubik's Cube & speedcubing timer. Features official WCA scrambles, Ao5/Ao12 session statistics, Stackmat support, and 2D/3D state preview.",
-      "url": "https://jrtimer.jrcompany.uk/",
+      "url": "https://magtimer.rioshin.org/",
       "applicationCategory": "UtilityApplication",
       "applicationSubCategory": "Speedcubing Timer",
       "operatingSystem": "Any (Web Browser)",
